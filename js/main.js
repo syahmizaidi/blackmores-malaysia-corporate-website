@@ -20,13 +20,16 @@
     };
   const $ = (x) => document.querySelector(x);
   function theme(t) {
+    t = t === "light" ? "light" : "dark"; // opens in dark theme by default
     s("theme", t);
-    R.setAttribute(
-      "data-bs-theme",
-      t === "default" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : t,
-    );
+    R.setAttribute("data-bs-theme", t);
+    document.querySelectorAll("[data-theme]").forEach((b) => {
+      const on = b.dataset.theme === t;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on);
+    });
   }
-  theme(g("theme") || "default");
+  theme(g("theme"));
   document
     .querySelectorAll("[data-theme]")
     .forEach((b) => (b.onclick = () => theme(b.dataset.theme)));
