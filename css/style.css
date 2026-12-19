@@ -309,3 +309,54 @@ a.tile:hover {
     transform: none;
   }
 }
+
+/* ---- Hero banner image (transparent PNG, 1920 x 800, layered over the gradient) ---- */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../images/hero.png") right bottom / contain no-repeat;
+  pointer-events: none;
+}
+.hero .container {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 991px) {
+  .hero::after {
+    display: none; /* phones: gradient, title and buttons only */
+  }
+}
+
+/* ---- Hero text animation (loops) ---- */
+.hero h1 {
+  background: linear-gradient(90deg, var(--hero-tx) 0%, var(--lt) 50%, var(--hero-tx) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 4s linear infinite;
+}
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
+.caret {
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: -0.15em;
+  background: var(--lt);
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
