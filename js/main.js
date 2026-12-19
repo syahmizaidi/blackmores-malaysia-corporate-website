@@ -1,7 +1,7 @@
 /*
  Project : IMD318 Group Project, UiTM (student project, not the official Blackmores website)
  File    : js/main.js
- Purpose : Shared on every page: theme, text size, language, share links, counters, scroll reveal
+ Purpose : Shared on every page: theme, text size, share links, counters, scroll reveal
 */
 
 (() => {
@@ -44,18 +44,6 @@
     fs = Math.max(80, fs - 10);
     R.style.fontSize = fs + "%";
     s("fs", fs);
-  };
-  let lg = g("lang") || "en";
-  function setLang(l) {
-    document.querySelectorAll("[data-en]").forEach((e) => (e.textContent = e.dataset[l]));
-    R.lang = l === "ms" ? "ms" : "en";
-    $("#lang").textContent = l === "ms" ? "EN" : "BM";
-  }
-  setLang(lg);
-  $("#lang").onclick = () => {
-    lg = lg === "en" ? "ms" : "en";
-    s("lang", lg);
-    setLang(lg);
   };
   const u = encodeURIComponent(location.href),
     T = {
