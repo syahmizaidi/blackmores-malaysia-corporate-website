@@ -1,0 +1,283 @@
+/*
+ Project : IMD318 Group Project, UiTM (student project, not the official Blackmores website)
+ File    : css/style.css
+ Purpose : Custom styling on top of Bootstrap 5.3 (layout inspired by unilever.com.my, colours from the Blackmores logo)
+*/
+
+/* ---- Design tokens and dark theme ---- */
+:root {
+  --ink: #101314;
+  --teal: #00857f;
+  --lt: #3fc1bb;
+  --bg: #fff;
+  --soft: #eef6f5;
+  --tx: #16201f;
+  --line: #cfe0de;
+}
+[data-bs-theme="dark"] {
+  --bg: #0b1213;
+  --soft: #142022;
+  --tx: #e8f1f0;
+  --line: #2a3d40;
+}
+/* ---- Typography ---- */
+body {
+  font-family: "Nunito Sans", sans-serif;
+  background: var(--bg);
+  color: var(--tx);
+  line-height: 1.65;
+}
+h1,
+h2,
+h3,
+h4,
+.brand,
+.menu-link {
+  font-family: "Outfit", sans-serif;
+}
+a {
+  color: var(--teal);
+}
+[data-bs-theme="dark"] a {
+  color: var(--lt);
+}
+:focus-visible {
+  outline: 3px solid var(--lt);
+  outline-offset: 2px;
+}
+/* ---- Header, top strip and full-screen menu ---- */
+.strip {
+  background: var(--soft);
+  font-size: 0.85rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--tx);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+.menu-btn {
+  border: 2px solid var(--tx);
+  background: none;
+  color: var(--tx);
+  border-radius: 2rem;
+  padding: 0.35rem 1.3rem;
+  font-weight: 700;
+}
+.menu-btn:hover {
+  background: var(--tx);
+  color: var(--bg);
+}
+#menu {
+  background: var(--ink);
+  color: #fff;
+}
+.menu-link {
+  display: block;
+  font-size: clamp(2rem, 6vw, 3.6rem);
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  padding: 0.15rem 0;
+}
+[data-bs-theme="dark"] a.menu-link,
+a.menu-link {
+  color: #fff;
+}
+a.menu-link:hover,
+a.menu-link.active {
+  color: var(--lt);
+}
+.menu-tools span {
+  margin-right: 0.5rem;
+}
+/* ---- Buttons ---- */
+.btn-teal {
+  background: var(--lt);
+  color: #04201f;
+  font-weight: 700;
+  border: 0;
+  border-radius: 2rem;
+  padding: 0.6rem 1.5rem;
+}
+.btn-teal:hover {
+  background: #5fd3cd;
+  color: #04201f;
+}
+.btn-line {
+  border: 2px solid #fff;
+  color: #fff;
+  border-radius: 2rem;
+  font-weight: 700;
+}
+.btn-line:hover {
+  background: #fff;
+  color: var(--ink);
+}
+/* ---- Hero and page headers ---- */
+.hero {
+  min-height: 78vh;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  background: radial-gradient(circle at 80% 20%, #0b6d68, transparent 55%),
+    linear-gradient(135deg, #101314, #0b3d3f);
+}
+.hero h1 {
+  font-size: clamp(2.4rem, 7vw, 5rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+.page-head {
+  background: linear-gradient(135deg, #101314, #0b3d3f);
+  color: #fff;
+  padding: 3.5rem 0;
+}
+.page-head h1 {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+}
+.band {
+  background: var(--soft);
+  padding: 3.5rem 0;
+}
+/* ---- Tiles (Unilever-style image panels) ---- */
+.tile {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 320px;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none;
+}
+a.tile,
+a.tile:hover {
+  color: #fff;
+}
+.tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--g);
+  transition: transform 0.5s;
+}
+.tile:hover::before {
+  transform: scale(1.1);
+}
+.tile > * {
+  position: relative;
+}
+.tile h2 {
+  font-size: 1.9rem;
+}
+/* ---- Cards, stats, chips and BMI bar ---- */
+.card-x {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  height: 100%;
+}
+.card-x h3 {
+  font-size: 1.1rem;
+}
+.badge-h {
+  background: var(--teal);
+  color: #fff;
+}
+.stat b {
+  font-family: Outfit;
+  font-size: 3.6rem;
+  color: var(--teal);
+}
+[data-bs-theme="dark"] .stat b {
+  color: var(--lt);
+}
+.chip {
+  border: 2px solid var(--tx);
+  background: none;
+  color: var(--tx);
+  border-radius: 2rem;
+  padding: 0.25rem 1rem;
+  margin: 0 0.4rem 0.4rem 0;
+  font-weight: 700;
+}
+.chip.on {
+  background: var(--tx);
+  color: var(--bg);
+}
+.bmi-wrap {
+  position: relative;
+  margin: 1.5rem 0 0.5rem;
+}
+.bmi-bar {
+  display: flex;
+  height: 14px;
+  border-radius: 7px;
+  overflow: hidden;
+}
+.bmi-bar span {
+  display: block;
+}
+.bmi-mark {
+  position: absolute;
+  top: -7px;
+  width: 4px;
+  height: 28px;
+  background: var(--tx);
+  border-radius: 2px;
+  transition: left 0.6s;
+}
+.res b {
+  font-family: Outfit;
+  font-size: 2.2rem;
+  color: var(--teal);
+}
+[data-bs-theme="dark"] .res b {
+  color: var(--lt);
+}
+/* ---- Footer ---- */
+.foot {
+  background: var(--ink);
+  color: #d9e6e1;
+}
+.foot a {
+  color: var(--lt);
+}
+.foot hr {
+  border-color: #2f4144;
+}
+/* ---- Animation (scroll reveal) ---- */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.6s,
+    transform 0.6s;
+}
+.js .reveal.show {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

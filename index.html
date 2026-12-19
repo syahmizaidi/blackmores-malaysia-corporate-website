@@ -1,0 +1,278 @@
+<!doctype html>
+<!--
+  Project : IMD318 Group Project, UiTM (student project, not the official Blackmores website)
+  File    : index.html
+  Purpose : Home: hero, explore tiles, key facts, latest articles, video and audio
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Student project (UiTM IMD318): Blackmores Malaysia corporate website. Home"
+    />
+    <title>Home | Blackmores Malaysia (Student Project)</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Nunito+Sans:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="css/style.css" rel="stylesheet" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <a class="visually-hidden-focusable" href="#main">Skip to content</a>
+    <!-- TOP STRIP: location, like a corporate group site -->
+    <div class="strip">
+      <div class="container d-flex justify-content-between">
+        <span>Blackmores Malaysia</span
+        ><a href="https://www.blackmores.com/en-my" target="_blank" rel="noopener"
+          >Visit the official website</a
+        >
+      </div>
+    </div>
+    <!-- HEADER: wordmark and full-screen menu button -->
+    <header class="topbar">
+      <div class="container d-flex justify-content-between align-items-center py-2">
+        <a class="brand" href="index.html">Blackmores</a>
+        <button
+          class="menu-btn"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#menu"
+          aria-controls="menu"
+        >
+          Menu
+        </button>
+      </div>
+    </header>
+    <!-- FULL-SCREEN MENU -->
+    <div class="offcanvas offcanvas-top h-100" id="menu" tabindex="-1" aria-label="Main menu">
+      <div class="offcanvas-header container">
+        <span class="brand text-white">Blackmores</span
+        ><button
+          class="btn-close btn-close-white"
+          data-bs-dismiss="offcanvas"
+          aria-label="Close menu"
+        ></button>
+      </div>
+      <div class="offcanvas-body container">
+        <nav aria-label="Main">
+          <a class="menu-link active" href="index.html" data-en="Home" data-ms="Utama">Home</a
+          ><a class="menu-link" href="pages/about.html" data-en="About Us" data-ms="Tentang Kami"
+            >About Us</a
+          ><a class="menu-link" href="pages/products.html" data-en="Products" data-ms="Produk"
+            >Products</a
+          ><a
+            class="menu-link"
+            href="pages/health-hub.html"
+            data-en="Health Hub"
+            data-ms="Hab Kesihatan"
+            >Health Hub</a
+          ><a
+            class="menu-link"
+            href="pages/health-calculator.html"
+            data-en="Health Calculator"
+            data-ms="Kalkulator Kesihatan"
+            >Health Calculator</a
+          ><a
+            class="menu-link"
+            href="pages/contact.html"
+            data-en="Contact Us"
+            data-ms="Hubungi Kami"
+            >Contact Us</a
+          >
+        </nav>
+        <div class="menu-tools mt-4">
+          <span>Theme</span>
+          <button class="btn btn-sm btn-line" data-theme="default">Default</button
+          ><button class="btn btn-sm btn-line" data-theme="light">Light</button
+          ><button class="btn btn-sm btn-line" data-theme="dark">Dark</button>
+          <span class="ms-3">Text</span
+          ><button class="btn btn-sm btn-line" id="fMinus" aria-label="Smaller text">A-</button
+          ><button class="btn btn-sm btn-line" id="fPlus" aria-label="Larger text">A+</button>
+          <button class="btn btn-sm btn-line ms-3" id="lang">BM</button>
+        </div>
+      </div>
+    </div>
+    <!-- ======== PAGE CONTENT ======== -->
+    <main id="main">
+      <section class="hero">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-9">
+              <h1
+                data-en="Welcome to Blackmores Malaysia"
+                data-ms="Selamat datang ke Blackmores Malaysia"
+              >
+                Welcome to Blackmores Malaysia
+              </h1>
+              <p class="lead my-4">
+                Natural wellbeing, backed by more than 90 years of naturopathy. Explore our
+                products, health advice and tools.
+              </p>
+              <a class="btn btn-teal btn-lg me-2" href="pages/products.html">Our products</a
+              ><a class="btn btn-line btn-lg" href="pages/health-calculator.html"
+                >Try the health calculator</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="container py-5">
+        <div class="row g-3">
+          <div class="col-md-6 reveal">
+            <a
+              class="tile"
+              style="--g: linear-gradient(135deg, #0b6d68, #101314)"
+              href="pages/products.html"
+              ><div>
+                <h2>Our products</h2>
+                <p class="mb-0">Vitamins, oils and daily health support.</p>
+              </div></a
+            >
+          </div>
+          <div class="col-md-6 reveal">
+            <a
+              class="tile"
+              style="--g: linear-gradient(135deg, #1d2a2c, #00857f)"
+              href="pages/health-hub.html"
+              ><div>
+                <h2>Health Hub</h2>
+                <p class="mb-0">Articles on bones, heart, immunity and lifestyle.</p>
+              </div></a
+            >
+          </div>
+          <div class="col-md-6 reveal">
+            <a
+              class="tile"
+              style="--g: linear-gradient(135deg, #101314, #3fc1bb)"
+              href="pages/health-calculator.html"
+              ><div>
+                <h2>Health calculator</h2>
+                <p class="mb-0">Check your BMI, daily energy and water needs.</p>
+              </div></a
+            >
+          </div>
+          <div class="col-md-6 reveal">
+            <a
+              class="tile"
+              style="--g: linear-gradient(135deg, #00857f, #0b3d3f)"
+              href="pages/contact.html"
+              ><div>
+                <h2>Contact us</h2>
+                <p class="mb-0">Questions or feedback? Get in touch.</p>
+              </div></a
+            >
+          </div>
+        </div>
+      </section>
+      <section class="band">
+        <div class="container">
+          <div class="row g-4 text-center">
+            <div class="col-md-4 stat">
+              <b class="count" data-to="90">0</b><b>+</b>
+              <p>years of naturopathy expertise</p>
+            </div>
+            <div class="col-md-4 stat">
+              <b>Net Zero</b>
+              <p>target by <span class="count" data-to="2030">0</span></p>
+            </div>
+            <div class="col-md-4 stat">
+              <b>B Corp</b>
+              <p>certified company</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="container py-5">
+        <h2 class="mb-4">Latest from the Health Hub</h2>
+        <div class="row g-3" id="latest"></div>
+        <a class="btn btn-dark mt-3 rounded-pill" href="pages/health-hub.html">All articles</a>
+      </section>
+      <section class="band">
+        <div class="container">
+          <h2 class="mb-4">Watch and listen</h2>
+          <div class="row g-4">
+            <div class="col-md-7">
+              <video class="w-100 rounded" controls preload="none" poster="images/video-poster.jpg">
+                <source src="video/intro.mp4" type="video/mp4" />
+                Your browser does not support video.
+              </video>
+              <p class="small mt-1">Add your own video as video/intro.mp4</p>
+            </div>
+            <div class="col-md-5">
+              <h3 class="h5">One-minute wellness tip</h3>
+              <audio class="w-100" controls preload="none">
+                <source src="audio/tip.mp3" type="audio/mpeg" />
+              </audio>
+              <p class="small mt-1">Add your own recording as audio/tip.mp3</p>
+              <button class="btn btn-teal" id="tipBtn">Show me a daily tip</button>
+              <p class="mt-2 fw-bold" id="tipOut" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- FOOTER -->
+    <footer class="foot">
+      <div class="container py-5">
+        <div class="row g-4">
+          <div class="col-md-4">
+            <h2 class="h6">Share this page</h2>
+            <p class="share">
+              <a data-share="fb" href="#">Facebook</a> | <a data-share="x" href="#">X</a> |
+              <a data-share="in" href="#">LinkedIn</a> | <a data-share="mail" href="#">E-mail</a>
+            </p>
+            <h2 class="h6 mt-3">Connect with us</h2>
+            <p class="small">
+              Questions about this project? <a href="pages/contact.html">Contact us</a>.
+            </p>
+          </div>
+          <div class="col-md-4">
+            <h2 class="h6">Prepared by</h2>
+            <p class="small mb-0">
+              Ahmad (2024XXXXXX), group leader<br />Member 2 (2024XXXXXX), HTML and CSS<br />Member
+              3 (2024XXXXXX), JavaScript<br />Member 4 (2024XXXXXX), content<br />group.imd318@example.com
+            </p>
+          </div>
+          <div class="col-md-4">
+            <h2 class="h6">Site</h2>
+            <p class="small mb-1">
+              <a href="index.html">Home</a> | <a href="pages/about.html">About Us</a> |
+              <a href="pages/products.html">Products</a> |
+              <a href="pages/health-hub.html">Health Hub</a> |
+              <a href="pages/health-calculator.html">Health Calculator</a> |
+              <a href="pages/contact.html">Contact Us</a>
+            </p>
+            <p class="small mb-0">
+              Created: 1 December 2026<br />Last updated: 19 December 2026<br />Reference design:
+              <a href="https://www.unilever.com.my/" target="_blank" rel="noopener"
+                >unilever.com.my</a
+              ><br />Content reference:
+              <a href="https://www.blackmores.com/en-my" target="_blank" rel="noopener"
+                >blackmores.com/en-my</a
+              >
+            </p>
+          </div>
+        </div>
+        <hr />
+        <p class="small mb-1">
+          Student project for UiTM IMD318. Not the official Blackmores website. Brand names belong
+          to their owners. Health information is general only: always read the label and speak to a
+          healthcare professional.
+        </p>
+        <a href="#main" class="small">Back to top</a>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/articles.js"></script>
+    <script src="js/home.js"></script>
+  </body>
+</html>
