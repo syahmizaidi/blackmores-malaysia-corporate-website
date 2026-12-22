@@ -1,13 +1,14 @@
 /*
  Project : IMD318 Group Project, UiTM (student project, not the official Blackmores website)
  File    : js/health-hub.js
- Purpose : Health Hub: topic filter and article modal
+ Purpose : Health Hub: topic filter, article cards that link straight to each source, and APA references
 */
 
 (() => {
-  const $ = (x) => document.getElementById(x),
-    tags = ["All", ...new Set(ARTS.map((a) => a.tag))];
+  const $ = (x) => document.getElementById(x);
+  const tags = ["All", ...new Set(ARTS.map((a) => a.tag))];
   let cur = "All";
+
   function draw() {
     $("chips").innerHTML = tags
       .map(
@@ -15,29 +16,35 @@
           `<button class="chip ${t === cur ? "on" : ""}" data-t="${t}" aria-pressed="${t === cur}">${t}</button>`,
       )
       .join("");
+
     $("arts").innerHTML = ARTS.filter((a) => cur === "All" || a.tag === cur)
       .map(
-        (a) =>
-          `<div class="col-md-6 col-lg-4"><div class="card-x"><span class="badge badge-h">${a.tag}</span><h2 class="h5 mt-2">${a.t}</h2><p class="small">By ${a.a}<br>Published ${a.pub}, updated ${a.up}</p><button class="btn btn-sm btn-teal" data-id="${a.id}">Read article</button></div></div>`,
+        (a) => `
+      <div class="col-md-6 col-lg-4">
+        <article class="card-x d-flex flex-column">
+          <span class="badge badge-h align-self-start">${a.tag}</span>
+          <h2 class="h5 mt-2">${a.t}</h2>
+          <p class="small text-muted mb-2">Source: ${a.org}, ${a.sd}</p>
+          <p>${a.sum}</p>
+          <ul class="small">${a.pts.map((p) => `<li>${p}</li>`).join("")}</ul>
+          <p class="small text-muted mt-auto">Summarised by ${a.a}, IMD318 team, UiTM. ${a.pub}.</p>
+          <a class="btn btn-sm btn-teal align-self-start" href="${a.url}" target="_blank" rel="noopener">Read the full article</a>
+        </article>
+      </div>`,
       )
       .join("");
-    document.querySelectorAll(".chip").forEach(
-      (b) =>
-        (b.onclick = () => {
-          cur = b.dataset.t;
-          draw();
-        }),
-    );
-    document.querySelectorAll("[data-id]").forEach(
-      (b) =>
-        (b.onclick = () => {
-          const a = ARTS[b.dataset.id];
-          $("amT").textContent = a.t;
-          $("amB").innerHTML =
-            `<p class="small text-muted">By ${a.a}, IMD318 team, UiTM. Published ${a.pub}. Updated ${a.up}.</p><p>${a.x}</p><p class="small">General information only, not medical advice.</p>`;
-          new bootstrap.Modal($("am")).show();
-        }),
-    );
+
+    document.querySelectorAll(".chip").forEach((b) => {
+      b.onclick = () => {
+        cur = b.dataset.t;
+        draw();
+      };
+    });
   }
+
+  $("refs").innerHTML = ARTS.map(
+    (a) =>
+      `<li class="mb-1">${a.ref} <a href="${a.url}" target="_blank" rel="noopener">${a.url}</a></li>`,
+  ).join("");
   draw();
 })();
