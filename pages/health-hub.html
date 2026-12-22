@@ -63,25 +63,12 @@
       </div>
       <div class="offcanvas-body container">
         <nav aria-label="Main">
-          <a class="menu-link" href="../index.html" data-en="Home" data-ms="Utama">Home</a
-          ><a class="menu-link" href="about.html" data-en="About Us" data-ms="Tentang Kami"
-            >About Us</a
-          ><a class="menu-link" href="products.html" data-en="Products" data-ms="Produk">Products</a
-          ><a
-            class="menu-link active"
-            href="health-hub.html"
-            data-en="Health Hub"
-            data-ms="Hab Kesihatan"
-            >Health Hub</a
-          ><a
-            class="menu-link"
-            href="health-calculator.html"
-            data-en="Health Calculator"
-            data-ms="Kalkulator Kesihatan"
-            >Health Calculator</a
-          ><a class="menu-link" href="contact.html" data-en="Contact Us" data-ms="Hubungi Kami"
-            >Contact Us</a
-          >
+          <a class="menu-link" href="../index.html">Home</a
+          ><a class="menu-link" href="about.html">About Us</a
+          ><a class="menu-link" href="products.html">Products</a
+          ><a class="menu-link active" href="health-hub.html">Health Hub</a
+          ><a class="menu-link" href="health-calculator.html">Health Calculator</a
+          ><a class="menu-link" href="contact.html">Contact Us</a>
         </nav>
         <div class="menu-tools mt-4">
           <span>Theme</span>
@@ -90,7 +77,6 @@
           <span class="ms-3">Text</span
           ><button class="btn btn-sm btn-line" id="fMinus" aria-label="Smaller text">A-</button
           ><button class="btn btn-sm btn-line" id="fPlus" aria-label="Larger text">A+</button>
-          <button class="btn btn-sm btn-line ms-3" id="lang">BM</button>
         </div>
       </div>
     </div>
@@ -105,6 +91,8 @@
       <section class="container py-4">
         <div class="mb-3" id="chips" role="group" aria-label="Filter articles"></div>
         <div class="row g-3" id="arts"></div>
+        <h2 class="h5 mt-5">References (APA)</h2>
+        <ol class="small" id="refs"></ol>
         <p class="small mt-4">
           Useful links:
           <a href="https://www.moh.gov.my" target="_blank" rel="noopener"
@@ -116,17 +104,6 @@
           >
         </p>
       </section>
-      <div class="modal fade" id="am" tabindex="-1">
-        <div class="modal-dialog modal-lg modal-dialog-scrollable">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h2 class="modal-title h5" id="amT"></h2>
-              <button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body" id="amB"></div>
-          </div>
-        </div>
-      </div>
     </main>
     <!-- FOOTER -->
     <footer class="foot">
