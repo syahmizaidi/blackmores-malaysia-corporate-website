@@ -1,8 +1,8 @@
 <!doctype html>
 <!--
   Project : IMD318 Group Project, UiTM (student project, not the official Blackmores website)
-  File    : pages/about.html
-  Purpose : About Us: story, values, journey accordion
+  File    : index.html
+  Purpose : Home: hero, explore tiles, key facts, latest articles, video and audio
 -->
 <html lang="en">
   <head>
@@ -10,9 +10,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Student project (UiTM IMD318): Blackmores Malaysia corporate website. About Us"
+      content="Student project (UiTM IMD318): Blackmores Malaysia corporate website. Home"
     />
-    <title>About Us | Blackmores Malaysia (Student Project)</title>
+    <title>Home | Blackmores Malaysia (Student Project)</title>
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
       rel="stylesheet"
@@ -21,7 +21,7 @@
       href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Nunito+Sans:wght@400;700&display=swap"
       rel="stylesheet"
     />
-    <link href="../css/style.css" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
     <script>
       document.documentElement.classList.add("js");
     </script>
@@ -32,23 +32,9 @@
     <!-- HEADER: wordmark and full-screen menu button -->
     <header class="topbar">
       <div class="container d-flex justify-content-between align-items-center py-2">
-        <a class="brand" href="../index.html">Blackmores</a>
+        <a class="brand" href="index.html">Blackmores</a>
         <div class="d-flex align-items-center gap-2">
-          <a class="back-btn" href="../index.html" aria-label="Back to Home"
-            ><svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="3"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M15 5l-7 7 7 7" /></svg
-            >Back</a
-          ><button
+          <button
             class="menu-btn"
             data-bs-toggle="offcanvas"
             data-bs-target="#menu"
@@ -71,14 +57,14 @@
       </div>
       <div class="offcanvas-body container">
         <nav aria-label="Main">
-          <a class="menu-link" href="../index.html">Home</a
-          ><a class="menu-link active" href="about.html">About Us</a
-          ><a class="menu-link" href="products.html">Products</a
-          ><a class="menu-link" href="health-hub.html">Health Hub</a
-          ><a class="menu-link" href="health-calculator.html">Health Calculator</a
-          ><a class="menu-link" href="sustainability.html">Sustainability</a
-          ><a class="menu-link" href="faq.html">FAQ</a
-          ><a class="menu-link" href="contact.html">Contact Us</a>
+          <a class="menu-link active" href="index.html">Home</a
+          ><a class="menu-link" href="pages/about.html">About Us</a
+          ><a class="menu-link" href="pages/products.html">Products</a
+          ><a class="menu-link" href="pages/health-hub.html">Health Hub</a
+          ><a class="menu-link" href="pages/health-calculator.html">Health Calculator</a
+          ><a class="menu-link" href="pages/sustainability.html">Sustainability</a
+          ><a class="menu-link" href="pages/faq.html">FAQ</a
+          ><a class="menu-link" href="pages/contact.html">Contact Us</a>
         </nav>
         <a class="menu-ext" href="https://www.blackmores.com/en-my" target="_blank" rel="noopener"
           >Visit the official website</a
@@ -95,105 +81,284 @@
     </div>
     <!-- ======== PAGE CONTENT ======== -->
     <main id="main">
-      <section class="page-head">
+      <section class="hero">
         <div class="container">
-          <h1>About Us</h1>
-          <p class="lead mb-0">Australian naturopathy heritage, brought to Malaysia.</p>
+          <div class="row">
+            <div class="col-lg-9">
+              <h1>Welcome to Blackmores Malaysia</h1>
+              <p class="hero-type fs-4 mt-3 mb-0">
+                Natural wellbeing for <span id="typed"></span
+                ><span class="caret" aria-hidden="true"></span>
+              </p>
+              <p class="lead my-4">
+                Natural wellbeing, backed by more than 90 years of naturopathy. Explore our
+                products, health advice and tools.
+              </p>
+              <a class="btn btn-teal btn-lg me-2" href="pages/products.html">Our products</a
+              ><a class="btn btn-line btn-lg" href="pages/health-calculator.html"
+                >Try the health calculator</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="container py-5">
+        <div class="row g-3">
+          <div class="col-md-4 reveal">
+            <a
+              class="tile"
+              style="--g: linear-gradient(135deg, #0b6d68, #101314)"
+              href="pages/products.html"
+              ><div>
+                <h2>Our products</h2>
+                <p class="mb-0">Vitamins, oils and daily health support.</p>
+              </div></a
+            >
+          </div>
+          <div class="col-md-4 reveal">
+            <a
+              class="tile"
+              style="--g: linear-gradient(135deg, #1d2a2c, #00857f)"
+              href="pages/health-hub.html"
+              ><div>
+                <h2>Health Hub</h2>
+                <p class="mb-0">Trusted articles on diet, exercise, stress and sleep.</p>
+              </div></a
+            >
+          </div>
+          <div class="col-md-4 reveal">
+            <a
+              class="tile"
+              style="--g: linear-gradient(135deg, #101314, #3fc1bb)"
+              href="pages/health-calculator.html"
+              ><div>
+                <h2>Health calculator</h2>
+                <p class="mb-0">Check your BMI, daily energy and water needs.</p>
+              </div></a
+            >
+          </div>
+          <div class="col-md-4 reveal">
+            <a
+              class="tile"
+              style="--g: linear-gradient(135deg, #00857f, #0b3d3f)"
+              href="pages/sustainability.html"
+              ><div>
+                <h2>Sustainability</h2>
+                <p class="mb-0">Our path to Net Zero by 2030 and B Corp.</p>
+              </div></a
+            >
+          </div>
+          <div class="col-md-4 reveal">
+            <a
+              class="tile"
+              style="--g: linear-gradient(135deg, #0b3d3f, #1d2a2c)"
+              href="pages/faq.html"
+              ><div>
+                <h2>FAQ</h2>
+                <p class="mb-0">Quick answers on halal, quality and how to take supplements.</p>
+              </div></a
+            >
+          </div>
+          <div class="col-md-4 reveal">
+            <a
+              class="tile"
+              style="--g: linear-gradient(135deg, #101314, #00857f)"
+              href="pages/contact.html"
+              ><div>
+                <h2>Contact us</h2>
+                <p class="mb-0">Questions or feedback? Get in touch.</p>
+              </div></a
+            >
+          </div>
+        </div>
+      </section>
+      <section class="why-band">
+        <div class="container">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-3"><h2>Why choose Blackmores?</h2></div>
+            <div class="col-lg-9">
+              <div class="row g-4">
+                <div class="col-6 col-lg-3">
+                  <div class="why-item" style="--d: 0s">
+                    <svg class="why-ico" viewBox="0 0 64 64" aria-hidden="true">
+                      <path pathLength="1" d="M8 34h48c0 12-9 20-24 20S8 46 8 34z" />
+                      <path pathLength="1" d="M24 58h16" />
+                      <path pathLength="1" d="M44 30 52 12" />
+                      <path pathLength="1" d="M50 10l4 2" />
+                      <path pathLength="1" d="M16 28c-4-8-1-16 8-18 2 8-1 15-8 18z" />
+                      <path pathLength="1" d="M26 28c-2-6 0-12 6-14 1 6-1 11-6 14z" />
+                    </svg>
+                    <p>90+ years of naturopathy expertise</p>
+                  </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                  <div class="why-item" style="--d: 0.3s">
+                    <svg class="why-ico" viewBox="0 0 64 64" aria-hidden="true">
+                      <circle pathLength="1" cx="32" cy="26" r="18" />
+                      <circle pathLength="1" cx="32" cy="26" r="12" />
+                      <path pathLength="1" d="M26 31c-2-7 2-13 12-13 0 8-4 13-12 13z" />
+                      <path pathLength="1" d="M26 31l8-8" />
+                      <path pathLength="1" d="M20 41l-6 16 9-4 4 7 4-14" />
+                      <path pathLength="1" d="M44 41l6 16-9-4-4 7-4-14" />
+                    </svg>
+                    <p>Quality you can trust</p>
+                  </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                  <div class="why-item" style="--d: 0.6s">
+                    <svg class="why-ico" viewBox="0 0 64 64" aria-hidden="true">
+                      <circle pathLength="1" cx="30" cy="32" r="22" />
+                      <ellipse pathLength="1" cx="30" cy="32" rx="9" ry="22" />
+                      <path pathLength="1" d="M8 32h44" />
+                      <path pathLength="1" d="M12 20h36M12 44h36" />
+                      <path pathLength="1" d="M44 54c-4-10 2-18 14-18 0 12-6 18-14 18z" />
+                      <path pathLength="1" d="M44 54l8-10" />
+                    </svg>
+                    <p>Committed to Net Zero by 2030</p>
+                  </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                  <div class="why-item" style="--d: 0.9s">
+                    <svg class="why-ico" viewBox="0 0 64 64" aria-hidden="true">
+                      <path pathLength="1" d="M37 8c-10 0-19 8-19 20 0 5 2 9 5 12l-2 6 5 1v11" />
+                      <path pathLength="1" d="M44 40V22" />
+                      <path pathLength="1" d="M44 30c-6 0-9-3-9-8 6 0 9 3 9 8z" />
+                      <path pathLength="1" d="M44 24c0-6 3-9 9-9 0 6-3 9-9 9z" />
+                    </svg>
+                    <p>Evidence Based &amp; Traditional Formulas</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
       <section class="container py-5">
-        <div class="row g-4">
-          <div class="col-lg-6 reveal">
-            <h2>Our story</h2>
-            <p>
-              Blackmores began in Australia and has more than 90 years of naturopathy heritage.
-              Today it offers vitamins, minerals and herbal products to families across Asia,
-              including Malaysia.
-            </p>
-            <h2>Who we serve</h2>
-            <p>
-              Adults and families in Malaysia who want to look after their health with trusted,
-              evidence-based products.
-            </p>
-          </div>
-          <div class="col-lg-6 reveal">
-            <div class="row g-3">
-              <div class="col-sm-6">
-                <div class="card-x">
-                  <h3 class="h5">Heritage</h3>
-                  <p>Nine decades of naturopathy expertise.</p>
-                </div>
-              </div>
-              <div class="col-sm-6">
-                <div class="card-x">
-                  <h3 class="h5">Quality</h3>
-                  <p>Products made with strict quality standards.</p>
-                </div>
-              </div>
-              <div class="col-sm-6">
-                <div class="card-x">
-                  <h3 class="h5">Science</h3>
-                  <p>Formulas guided by evidence and tradition.</p>
-                </div>
-              </div>
-              <div class="col-sm-6">
-                <div class="card-x">
-                  <h3 class="h5">Sustainability</h3>
-                  <p>Certified B Corp, aiming for Net Zero by 2030.</p>
-                </div>
-              </div>
+        <h2 class="mb-4">Latest from the Health Hub</h2>
+        <div class="row g-3" id="latest"></div>
+        <a class="btn btn-dark mt-3 rounded-pill" href="pages/health-hub.html">All articles</a>
+      </section>
+      <section class="band">
+        <div class="container">
+          <h2 class="mb-4">Watch and listen</h2>
+          <div class="row g-4">
+            <div class="col-md-7">
+              <video class="w-100 rounded" controls preload="none" poster="images/video-poster.jpg">
+                <source src="video/intro.mp4" type="video/mp4" />
+                Your browser does not support video.
+              </video>
+              <p class="small mt-1">Add your own video as video/intro.mp4</p>
+            </div>
+            <div class="col-md-5">
+              <h3 class="h5">One-minute wellness tip</h3>
+              <audio class="w-100" controls preload="none">
+                <source src="audio/tip.mp3" type="audio/mpeg" />
+              </audio>
+              <p class="small mt-1">Add your own recording as audio/tip.mp3</p>
+              <button class="btn btn-teal" id="tipBtn">Show me a daily tip</button>
+              <p class="mt-2 fw-bold" id="tipOut" aria-live="polite"></p>
             </div>
           </div>
         </div>
       </section>
-      <section class="band">
-        <div class="container">
-          <h2 class="mb-3">Our journey</h2>
-          <div class="accordion" id="tl">
-            <div class="accordion-item">
-              <h3 class="accordion-header">
-                <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#l1">
-                  Founding
-                </button>
-              </h3>
-              <div id="l1" class="accordion-collapse collapse show" data-bs-parent="#tl">
-                <div class="accordion-body">Founded by naturopath Maurice Blackmore in Sydney.</div>
-              </div>
-            </div>
-            <div class="accordion-item">
-              <h3 class="accordion-header">
-                <button
-                  class="accordion-button collapsed"
-                  data-bs-toggle="collapse"
-                  data-bs-target="#l2"
-                >
-                  Growth in Asia
-                </button>
-              </h3>
-              <div id="l2" class="accordion-collapse collapse" data-bs-parent="#tl">
-                <div class="accordion-body">Expanded across Asia, including Malaysia.</div>
-              </div>
-            </div>
-            <div class="accordion-item">
-              <h3 class="accordion-header">
-                <button
-                  class="accordion-button collapsed"
-                  data-bs-toggle="collapse"
-                  data-bs-target="#l3"
-                >
-                  Today
-                </button>
-              </h3>
-              <div id="l3" class="accordion-collapse collapse" data-bs-parent="#tl">
-                <div class="accordion-body">
-                  B Corp certified and working towards Net Zero by 2030.
-                </div>
-              </div>
-            </div>
-          </div>
-          <p class="small mt-3">
-            Competitors reviewed in our report: Swisse, Nature's Way and Vitahealth.
-          </p>
+      <!-- SOCIAL MEDIA (official Blackmores Malaysia accounts) -->
+      <section class="container py-5 text-center reveal">
+        <h2>Follow us on socials!</h2>
+        <p class="mb-4">Follow Blackmores Malaysia for health tips and updates.</p>
+        <div class="soc-row">
+          <a
+            class="soc"
+            href="https://www.facebook.com/BlackmoresMalaysia/"
+            target="_blank"
+            rel="noopener"
+            aria-label="Blackmores Malaysia on Facebook"
+            title="Facebook"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.5V11H7v4h2.5v7h4v-7h3l.5-4h-3.5V8.8c0-.5.2-.8 1-.8z"
+                fill="currentColor"
+              /></svg></a
+          ><a
+            class="soc"
+            href="https://www.instagram.com/blackmoresmy/"
+            target="_blank"
+            rel="noopener"
+            aria-label="Blackmores Malaysia on Instagram"
+            title="Instagram"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect
+                x="3"
+                y="3"
+                width="18"
+                height="18"
+                rx="5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2" />
+              <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" /></svg></a
+          ><a
+            class="soc"
+            href="https://www.tiktok.com/@blackmores_malaysia"
+            target="_blank"
+            rel="noopener"
+            aria-label="Blackmores Malaysia on TikTok"
+            title="TikTok"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5M14 4c.4 2.3 2 3.8 4.5 4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg></a
+          ><a
+            class="soc"
+            href="https://www.youtube.com/@BlackmoresMalaysia"
+            target="_blank"
+            rel="noopener"
+            aria-label="Blackmores Malaysia on YouTube"
+            title="YouTube"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect
+                x="2"
+                y="5"
+                width="20"
+                height="14"
+                rx="4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <path d="M10 9l5 3-5 3z" fill="currentColor" /></svg></a
+          ><a
+            class="soc"
+            href="https://www.linkedin.com/company/blackmores"
+            target="_blank"
+            rel="noopener"
+            aria-label="Blackmores Malaysia on LinkedIn"
+            title="LinkedIn"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect
+                x="3"
+                y="3"
+                width="18"
+                height="18"
+                rx="3"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <path
+                d="M8 10.5V16M8 7.6v.01M12 16v-5.5m0 2.5c0-1.8 1.2-2.7 2.7-2.7s2.3 1 2.3 2.7V16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              /></svg
+          ></a>
         </div>
       </section>
     </main>
@@ -203,14 +368,185 @@
         <div class="row g-4">
           <div class="col-md-4">
             <h2 class="h6">Share this page</h2>
-            <p class="share">
-              <a data-share="fb" href="#">Facebook</a> | <a data-share="x" href="#">X</a> |
-              <a data-share="in" href="#">LinkedIn</a> | <a data-share="mail" href="#">E-mail</a>
-            </p>
+            <div class="foot-icons">
+              <a
+                class="soc"
+                data-share="fb"
+                href="#"
+                aria-label="Share this page on Facebook"
+                title="Share on Facebook"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.5V11H7v4h2.5v7h4v-7h3l.5-4h-3.5V8.8c0-.5.2-.8 1-.8z"
+                    fill="currentColor"
+                  /></svg></a
+              ><a
+                class="soc"
+                data-share="x"
+                href="#"
+                aria-label="Share this page on X"
+                title="Share on X"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M5 4l14 16M19 4L5 20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  /></svg></a
+              ><a
+                class="soc"
+                data-share="in"
+                href="#"
+                aria-label="Share this page on LinkedIn"
+                title="Share on LinkedIn"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect
+                    x="3"
+                    y="3"
+                    width="18"
+                    height="18"
+                    rx="3"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M8 10.5V16M8 7.6v.01M12 16v-5.5m0 2.5c0-1.8 1.2-2.7 2.7-2.7s2.3 1 2.3 2.7V16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  /></svg></a
+              ><a
+                class="soc"
+                data-share="mail"
+                href="#"
+                aria-label="Share this page on E-mail"
+                title="Share on E-mail"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect
+                    x="3"
+                    y="5"
+                    width="18"
+                    height="14"
+                    rx="2"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M3 7l9 6 9-6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  /></svg
+              ></a>
+            </div>
             <h2 class="h6 mt-3">Connect with us</h2>
-            <p class="small">
-              Questions about this project? <a href="contact.html">Contact us</a>.
-            </p>
+            <div class="foot-icons">
+              <a
+                class="soc"
+                href="https://www.facebook.com/BlackmoresMalaysia/"
+                target="_blank"
+                rel="noopener"
+                aria-label="Blackmores Malaysia on Facebook"
+                title="Facebook"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.5V11H7v4h2.5v7h4v-7h3l.5-4h-3.5V8.8c0-.5.2-.8 1-.8z"
+                    fill="currentColor"
+                  /></svg></a
+              ><a
+                class="soc"
+                href="https://www.instagram.com/blackmoresmy/"
+                target="_blank"
+                rel="noopener"
+                aria-label="Blackmores Malaysia on Instagram"
+                title="Instagram"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect
+                    x="3"
+                    y="3"
+                    width="18"
+                    height="18"
+                    rx="5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  />
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  />
+                  <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" /></svg></a
+              ><a
+                class="soc"
+                href="https://www.tiktok.com/@blackmores_malaysia"
+                target="_blank"
+                rel="noopener"
+                aria-label="Blackmores Malaysia on TikTok"
+                title="TikTok"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5M14 4c.4 2.3 2 3.8 4.5 4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg></a
+              ><a
+                class="soc"
+                href="https://www.youtube.com/@BlackmoresMalaysia"
+                target="_blank"
+                rel="noopener"
+                aria-label="Blackmores Malaysia on YouTube"
+                title="YouTube"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect
+                    x="2"
+                    y="5"
+                    width="20"
+                    height="14"
+                    rx="4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  />
+                  <path d="M10 9l5 3-5 3z" fill="currentColor" /></svg></a
+              ><a
+                class="soc"
+                href="https://www.linkedin.com/company/blackmores"
+                target="_blank"
+                rel="noopener"
+                aria-label="Blackmores Malaysia on LinkedIn"
+                title="LinkedIn"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect
+                    x="3"
+                    y="3"
+                    width="18"
+                    height="18"
+                    rx="3"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M8 10.5V16M8 7.6v.01M12 16v-5.5m0 2.5c0-1.8 1.2-2.7 2.7-2.7s2.3 1 2.3 2.7V16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  /></svg
+              ></a>
+            </div>
           </div>
           <div class="col-md-4">
             <h2 class="h6">Prepared by</h2>
@@ -222,11 +558,13 @@
           <div class="col-md-4">
             <h2 class="h6">Site</h2>
             <p class="small mb-1">
-              <a href="../index.html">Home</a> | <a href="about.html">About Us</a> |
-              <a href="products.html">Products</a> | <a href="health-hub.html">Health Hub</a> |
-              <a href="health-calculator.html">Health Calculator</a> |
-              <a href="sustainability.html">Sustainability</a> | <a href="faq.html">FAQ</a> |
-              <a href="contact.html">Contact Us</a>
+              <a href="index.html">Home</a> | <a href="pages/about.html">About Us</a> |
+              <a href="pages/products.html">Products</a> |
+              <a href="pages/health-hub.html">Health Hub</a> |
+              <a href="pages/health-calculator.html">Health Calculator</a> |
+              <a href="pages/sustainability.html">Sustainability</a> |
+              <a href="pages/faq.html">FAQ</a> |
+              <a href="pages/contact.html">Contact Us</a>
             </p>
             <p class="small mb-0">
               Created: 1 December 2026<br />Last updated: 19 December 2026<br />Reference design:
@@ -240,15 +578,29 @@
           </div>
         </div>
         <hr />
-        <p class="small mb-1">
-          Student project for UiTM IMD318. Not the official Blackmores website. Brand names belong
-          to their owners. Health information is general only: always read the label and speak to a
-          healthcare professional.
-        </p>
-        <a href="#main" class="small">Back to top</a>
+        <div class="d-flex justify-content-between align-items-end gap-3">
+          <p class="small mb-0">
+            Student project for UiTM IMD318. Not the official Blackmores website. Brand names belong
+            to their owners. Health information is general only: always read the label and speak to
+            a healthcare professional.
+          </p>
+          <a class="to-top" href="#" aria-label="Back to top" title="Back to top"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 19V5M5 12l7-7 7 7"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+          ></a>
+        </div>
       </div>
     </footer>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="../js/main.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/articles.js"></script>
+    <script src="js/home.js"></script>
   </body>
 </html>
