@@ -8,7 +8,7 @@
   document.getElementById("latest").innerHTML = ARTS.slice(0, 3)
     .map(
       (a) =>
-        `<div class="col-md-4 reveal show"><div class="card-x"><span class="badge badge-h">${a.tag}</span><h3 class="mt-2">${a.t}</h3><p class="small">${a.pub}</p><a href="pages/health-hub.html">Read in Health Hub</a></div></div>`,
+        `<div class="col-md-4 reveal show"><div class="card-x"><span class="badge badge-h">${a.tag}</span><h3 class="mt-2">${a.t}</h3><p class="small">Source: ${a.org}</p><a href="${a.url}" target="_blank" rel="noopener">Read the full article</a></div></div>`,
     )
     .join("");
   const tips = [
