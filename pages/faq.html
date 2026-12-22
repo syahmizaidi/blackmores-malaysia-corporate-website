@@ -1,0 +1,378 @@
+<!doctype html>
+<!--
+  Project : IMD318 Group Project, UiTM (student project, not the official Blackmores website)
+  File    : pages/faq.html
+  Purpose : FAQ: searchable accordion of common questions
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Student project (UiTM IMD318): Blackmores Malaysia corporate website. Frequently asked questions."
+    />
+    <title>FAQ | Blackmores Malaysia (Student Project)</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Nunito+Sans:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="../css/style.css" rel="stylesheet" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <a class="visually-hidden-focusable" href="#main">Skip to content</a>
+
+    <!-- HEADER: wordmark and full-screen menu button -->
+    <header class="topbar">
+      <div class="container d-flex justify-content-between align-items-center py-2">
+        <a class="brand" href="../index.html">Blackmores</a>
+        <div class="d-flex align-items-center gap-2">
+          <a class="back-btn" href="../index.html" aria-label="Back to Home"
+            ><svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M15 5l-7 7 7 7" /></svg
+            >Back</a
+          ><button
+            class="menu-btn"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#menu"
+            aria-controls="menu"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+    </header>
+    <!-- FULL-SCREEN MENU -->
+    <div class="offcanvas offcanvas-top h-100" id="menu" tabindex="-1" aria-label="Main menu">
+      <div class="offcanvas-header container">
+        <span class="brand text-white">Blackmores</span
+        ><button
+          class="btn-close btn-close-white"
+          data-bs-dismiss="offcanvas"
+          aria-label="Close menu"
+        ></button>
+      </div>
+      <div class="offcanvas-body container">
+        <nav aria-label="Main">
+          <a class="menu-link" href="../index.html">Home</a
+          ><a class="menu-link" href="about.html">About Us</a
+          ><a class="menu-link" href="products.html">Products</a
+          ><a class="menu-link" href="health-hub.html">Health Hub</a
+          ><a class="menu-link" href="health-calculator.html">Health Calculator</a
+          ><a class="menu-link" href="sustainability.html">Sustainability</a
+          ><a class="menu-link active" href="faq.html">FAQ</a
+          ><a class="menu-link" href="contact.html">Contact Us</a>
+        </nav>
+        <a class="menu-ext" href="https://www.blackmores.com/en-my" target="_blank" rel="noopener"
+          >Visit the official website</a
+        >
+        <div class="menu-tools mt-4">
+          <span>Theme</span>
+          <button class="btn btn-sm btn-line" data-theme="light">Light</button
+          ><button class="btn btn-sm btn-line" data-theme="dark">Dark</button>
+          <span class="ms-3">Text</span
+          ><button class="btn btn-sm btn-line" id="fMinus" aria-label="Smaller text">A-</button
+          ><button class="btn btn-sm btn-line" id="fPlus" aria-label="Larger text">A+</button>
+        </div>
+      </div>
+    </div>
+    <!-- ======== PAGE CONTENT ======== -->
+    <main id="main">
+      <section class="page-head">
+        <div class="container">
+          <h1>Frequently Asked Questions</h1>
+          <p class="lead mb-0">
+            Quick answers about products, quality and using supplements safely.
+          </p>
+        </div>
+      </section>
+      <section class="container py-4">
+        <div class="row g-2 mb-3 align-items-end">
+          <div class="col-md-6">
+            <label class="form-label" for="faqQ">Search the questions</label
+            ><input
+              class="form-control"
+              id="faqQ"
+              type="search"
+              placeholder="e.g. halal, medicine, pregnant"
+            />
+          </div>
+          <div class="col-md-6">
+            <p class="mb-0 text-muted" id="faqCount" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="accordion" id="fq">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#f0">
+                Where does Blackmores source its ingredients?
+              </button>
+            </h2>
+            <div id="f0" class="accordion-collapse collapse show" data-bs-parent="#fq">
+              <div class="accordion-body">
+                Blackmores says it works with leading raw-material suppliers and has a sourcing team
+                that checks the supply chain for quality and for fit with its sustainability
+                principles.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                data-bs-toggle="collapse"
+                data-bs-target="#f1"
+              >
+                Are all Blackmores products halal certified?
+              </button>
+            </h2>
+            <div id="f1" class="accordion-collapse collapse" data-bs-parent="#fq">
+              <div class="accordion-body">
+                Blackmores says the majority of its products are halal certified, and the
+                certificate is shown on each product page. For products without a certificate, it
+                states they contain no pork ingredients or alcohol. Certifications are updated
+                regularly, so check the official halal list.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                data-bs-toggle="collapse"
+                data-bs-target="#f2"
+              >
+                Can I take all my supplements together?
+              </button>
+            </h2>
+            <div id="f2" class="accordion-collapse collapse" data-bs-parent="#fq">
+              <div class="accordion-body">
+                Blackmores says it is safe to take supplements together. If you have a sensitive
+                stomach, spread them across meals and take them after food.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                data-bs-toggle="collapse"
+                data-bs-target="#f3"
+              >
+                Can I take supplements with my medicines?
+              </button>
+            </h2>
+            <div id="f3" class="accordion-collapse collapse" data-bs-parent="#fq">
+              <div class="accordion-body">
+                Blackmores advises against taking medicines and supplements at the same time and
+                suggests leaving a gap of at least two hours. Ask your doctor or pharmacist about
+                your own medicines.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                data-bs-toggle="collapse"
+                data-bs-target="#f4"
+              >
+                Can pregnant or breastfeeding women take Blackmores products?
+              </button>
+            </h2>
+            <div id="f4" class="accordion-collapse collapse" data-bs-parent="#fq">
+              <div class="accordion-body">
+                Not every product is suitable. Blackmores has a product made for pregnancy and
+                breastfeeding, and recommends checking with its team and a health professional
+                before starting any supplement.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                data-bs-toggle="collapse"
+                data-bs-target="#f5"
+              >
+                Is Blackmores a B Corp?
+              </button>
+            </h2>
+            <div id="f5" class="accordion-collapse collapse" data-bs-parent="#fq">
+              <div class="accordion-body">
+                Yes. Blackmores is a certified B Corp and reports an overall B Impact score of 81.0,
+                compared with a median of 50.9 for ordinary businesses that take the assessment.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                data-bs-toggle="collapse"
+                data-bs-target="#f6"
+              >
+                How does Blackmores check the quality of its products?
+              </button>
+            </h2>
+            <div id="f6" class="accordion-collapse collapse" data-bs-parent="#fq">
+              <div class="accordion-body">
+                Blackmores says every product passes more than 30 quality checks during
+                manufacturing and that a sample from every batch is kept for ongoing testing.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                data-bs-toggle="collapse"
+                data-bs-target="#f7"
+              >
+                How do I know a product is genuine?
+              </button>
+            </h2>
+            <div id="f7" class="accordion-collapse collapse" data-bs-parent="#fq">
+              <div class="accordion-body">
+                Registered health supplements in Malaysia must show a Ministry of Health
+                registration number on the pack. Blackmores also points to the Farmatag hologram
+                label, which carries a unique code.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                data-bs-toggle="collapse"
+                data-bs-target="#f8"
+              >
+                Can I take more or less than the recommended dose?
+              </button>
+            </h2>
+            <div id="f8" class="accordion-collapse collapse" data-bs-parent="#fq">
+              <div class="accordion-body">
+                Follow the dose on the label. If you think you need a different amount, speak to a
+                healthcare professional about your situation first.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                data-bs-toggle="collapse"
+                data-bs-target="#f9"
+              >
+                Can I take supplements with tea or coffee?
+              </button>
+            </h2>
+            <div id="f9" class="accordion-collapse collapse" data-bs-parent="#fq">
+              <div class="accordion-body">
+                Blackmores suggests leaving about one hour before or after tea or coffee, because
+                caffeine may affect how well some vitamins are absorbed.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                data-bs-toggle="collapse"
+                data-bs-target="#f10"
+              >
+                Is this the official Blackmores website?
+              </button>
+            </h2>
+            <div id="f10" class="accordion-collapse collapse" data-bs-parent="#fq">
+              <div class="accordion-body">
+                No. This is a student project for UiTM IMD318. For real orders, advice or product
+                questions, use the official Blackmores Malaysia website.
+              </div>
+            </div>
+          </div>
+        </div>
+        <p id="faqNone" class="mt-3" hidden>
+          No questions match. Try another word or <a href="contact.html">contact us</a>.
+        </p>
+        <p class="small mt-4">
+          Answers are summarised from the FAQs on the
+          <a href="https://www.blackmores.com/en-my/contact-us" target="_blank" rel="noopener"
+            >official Blackmores Malaysia contact page</a
+          >. General information only, not medical advice.
+        </p>
+      </section>
+    </main>
+    <!-- FOOTER -->
+    <footer class="foot">
+      <div class="container py-5">
+        <div class="row g-4">
+          <div class="col-md-4">
+            <h2 class="h6">Share this page</h2>
+            <p class="share">
+              <a data-share="fb" href="#">Facebook</a> | <a data-share="x" href="#">X</a> |
+              <a data-share="in" href="#">LinkedIn</a> | <a data-share="mail" href="#">E-mail</a>
+            </p>
+            <h2 class="h6 mt-3">Connect with us</h2>
+            <p class="small">
+              Questions about this project? <a href="contact.html">Contact us</a>.
+            </p>
+          </div>
+          <div class="col-md-4">
+            <h2 class="h6">Prepared by</h2>
+            <p class="small mb-0">
+              Ahmad (2024XXXXXX), group leader<br />Member 2 (2024XXXXXX), HTML and CSS<br />Member
+              3 (2024XXXXXX), JavaScript<br />Member 4 (2024XXXXXX), content<br />group.imd318@example.com
+            </p>
+          </div>
+          <div class="col-md-4">
+            <h2 class="h6">Site</h2>
+            <p class="small mb-1">
+              <a href="../index.html">Home</a> | <a href="about.html">About Us</a> |
+              <a href="products.html">Products</a> | <a href="health-hub.html">Health Hub</a> |
+              <a href="health-calculator.html">Health Calculator</a> |
+              <a href="sustainability.html">Sustainability</a> | <a href="faq.html">FAQ</a> |
+              <a href="contact.html">Contact Us</a>
+            </p>
+            <p class="small mb-0">
+              Created: 1 December 2026<br />Last updated: 19 December 2026<br />Reference design:
+              <a href="https://www.unilever.com.my/" target="_blank" rel="noopener"
+                >unilever.com.my</a
+              ><br />Content reference:
+              <a href="https://www.blackmores.com/en-my" target="_blank" rel="noopener"
+                >blackmores.com/en-my</a
+              >
+            </p>
+          </div>
+        </div>
+        <hr />
+        <p class="small mb-1">
+          Student project for UiTM IMD318. Not the official Blackmores website. Brand names belong
+          to their owners. Health information is general only: always read the label and speak to a
+          healthcare professional.
+        </p>
+        <a href="#main" class="small">Back to top</a>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/faq.js"></script>
+  </body>
+</html>
