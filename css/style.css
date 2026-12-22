@@ -471,3 +471,107 @@ a.tile:hover {
     stroke-dashoffset: 1;
   }
 }
+
+/* ---- Header: Back button, official-site link in the menu ---- */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 2px solid var(--tx);
+  border-radius: 2rem;
+  padding: 0.35rem 1.1rem;
+  color: var(--tx);
+  font-weight: 700;
+  text-decoration: none;
+}
+.back-btn:hover {
+  background: var(--tx);
+  color: var(--bg);
+}
+a.menu-ext {
+  display: inline-block;
+  margin-top: 1.25rem;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid var(--lt);
+}
+a.menu-ext:hover {
+  color: var(--lt);
+}
+.menu-link {
+  font-size: clamp(1.7rem, 4.6vw, 2.9rem);
+}
+
+/* ---- Social media icons (home) ---- */
+.soc-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.soc {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--tx);
+  border-radius: 50%;
+  color: var(--tx);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.soc:hover {
+  background: var(--lt);
+  border-color: var(--lt);
+  color: #04201f;
+}
+.soc svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* ---- Contact cards, sustainability bars, FAQ ---- */
+.c-ico {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 0.75rem;
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-bs-theme="dark"] .c-ico {
+  stroke: var(--lt);
+}
+.track {
+  position: relative;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--line);
+}
+.fill {
+  width: 0;
+  height: 100%;
+  border-radius: 7px;
+  background: var(--teal);
+  transition: width 1.2s ease;
+}
+.fill-alt {
+  background: #8aa5a3;
+}
+.mark {
+  position: absolute;
+  top: -8px;
+  left: 0;
+  width: 4px;
+  height: 30px;
+  border-radius: 2px;
+  background: var(--tx);
+  transition: left 1.2s ease;
+}
+[hidden] {
+  display: none !important;
+}
