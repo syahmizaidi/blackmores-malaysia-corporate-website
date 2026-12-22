@@ -575,3 +575,51 @@ a.menu-ext:hover {
 [hidden] {
   display: none !important;
 }
+
+/* ---- Footer icons and back-to-top arrow ---- */
+.foot-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+.foot .soc {
+  width: 40px;
+  height: 40px;
+  border-color: #47595c;
+  color: #d9e6e1;
+}
+.foot .soc svg {
+  width: 20px;
+  height: 20px;
+}
+.foot .soc:hover {
+  background: var(--lt);
+  border-color: var(--lt);
+  color: #04201f;
+}
+.foot .to-top {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--lt);
+  color: #04201f;
+}
+.foot .to-top:hover {
+  background: #5fd3cd;
+}
+.to-top svg {
+  width: 22px;
+  height: 22px;
+}
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
