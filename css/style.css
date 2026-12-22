@@ -355,8 +355,7 @@ a.tile:hover {
   height: 4px;
   margin-top: 1rem;
   border-radius: 2px;
-  background: linear-gradient(90deg, transparent, var(--lt), transparent) -50% 0 /
-    30% 100% no-repeat;
+  background: linear-gradient(90deg, transparent, var(--lt), transparent) -50% 0 / 30% 100% no-repeat;
   animation: streak 2.6s linear infinite;
 }
 @keyframes drive-in {
@@ -403,5 +402,72 @@ a.tile:hover {
 @keyframes blink {
   50% {
     opacity: 0;
+  }
+}
+
+/* ---- Why choose Blackmores (icon row, animation loops every 10 seconds) ---- */
+.why-band {
+  background: var(--soft);
+  padding: 3.5rem 0;
+}
+.why-band h2 {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.why-item {
+  text-align: center;
+  animation: why-loop 10s ease-in-out var(--d) infinite;
+}
+.why-item p {
+  margin: 0;
+  padding: 0 0.5rem;
+}
+.why-ico {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 1.25rem;
+  display: block;
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[data-bs-theme="dark"] .why-ico {
+  stroke: var(--lt);
+}
+.why-ico * {
+  animation: why-draw 10s ease-in-out var(--d) infinite;
+}
+@keyframes why-loop {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  6%,
+  90% {
+    opacity: 1;
+    transform: none;
+  }
+  98%,
+  100% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@keyframes why-draw {
+  0% {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+  }
+  22%,
+  90% {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
   }
 }
