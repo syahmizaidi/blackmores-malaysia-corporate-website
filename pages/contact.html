@@ -28,27 +28,35 @@
   </head>
   <body>
     <a class="visually-hidden-focusable" href="#main">Skip to content</a>
-    <!-- TOP STRIP: location, like a corporate group site -->
-    <div class="strip">
-      <div class="container d-flex justify-content-between">
-        <span>Blackmores Malaysia</span
-        ><a href="https://www.blackmores.com/en-my" target="_blank" rel="noopener"
-          >Visit the official website</a
-        >
-      </div>
-    </div>
+
     <!-- HEADER: wordmark and full-screen menu button -->
     <header class="topbar">
       <div class="container d-flex justify-content-between align-items-center py-2">
         <a class="brand" href="../index.html">Blackmores</a>
-        <button
-          class="menu-btn"
-          data-bs-toggle="offcanvas"
-          data-bs-target="#menu"
-          aria-controls="menu"
-        >
-          Menu
-        </button>
+        <div class="d-flex align-items-center gap-2">
+          <a class="back-btn" href="../index.html" aria-label="Back to Home"
+            ><svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M15 5l-7 7 7 7" /></svg
+            >Back</a
+          ><button
+            class="menu-btn"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#menu"
+            aria-controls="menu"
+          >
+            Menu
+          </button>
+        </div>
       </div>
     </header>
     <!-- FULL-SCREEN MENU -->
@@ -63,26 +71,18 @@
       </div>
       <div class="offcanvas-body container">
         <nav aria-label="Main">
-          <a class="menu-link" href="../index.html" data-en="Home" data-ms="Utama">Home</a
-          ><a class="menu-link" href="about.html" data-en="About Us" data-ms="Tentang Kami"
-            >About Us</a
-          ><a class="menu-link" href="products.html" data-en="Products" data-ms="Produk">Products</a
-          ><a class="menu-link" href="health-hub.html" data-en="Health Hub" data-ms="Hab Kesihatan"
-            >Health Hub</a
-          ><a
-            class="menu-link"
-            href="health-calculator.html"
-            data-en="Health Calculator"
-            data-ms="Kalkulator Kesihatan"
-            >Health Calculator</a
-          ><a
-            class="menu-link active"
-            href="contact.html"
-            data-en="Contact Us"
-            data-ms="Hubungi Kami"
-            >Contact Us</a
-          >
+          <a class="menu-link" href="../index.html">Home</a
+          ><a class="menu-link" href="about.html">About Us</a
+          ><a class="menu-link" href="products.html">Products</a
+          ><a class="menu-link" href="health-hub.html">Health Hub</a
+          ><a class="menu-link" href="health-calculator.html">Health Calculator</a
+          ><a class="menu-link" href="sustainability.html">Sustainability</a
+          ><a class="menu-link" href="faq.html">FAQ</a
+          ><a class="menu-link active" href="contact.html">Contact Us</a>
         </nav>
+        <a class="menu-ext" href="https://www.blackmores.com/en-my" target="_blank" rel="noopener"
+          >Visit the official website</a
+        >
         <div class="menu-tools mt-4">
           <span>Theme</span>
           <button class="btn btn-sm btn-line" data-theme="light">Light</button
@@ -90,7 +90,6 @@
           <span class="ms-3">Text</span
           ><button class="btn btn-sm btn-line" id="fMinus" aria-label="Smaller text">A-</button
           ><button class="btn btn-sm btn-line" id="fPlus" aria-label="Larger text">A+</button>
-          <button class="btn btn-sm btn-line ms-3" id="lang">BM</button>
         </div>
       </div>
     </div>
@@ -99,64 +98,200 @@
       <section class="page-head">
         <div class="container">
           <h1>Contact Us</h1>
-          <p class="lead mb-0">Questions, concerns or feedback? Send us a message.</p>
+          <p class="lead mb-0">
+            We are here to help with product questions, health information and feedback.
+          </p>
         </div>
       </section>
       <section class="container py-5">
-        <div class="row g-4">
-          <div class="col-lg-7">
-            <form id="cf" class="row g-3 needs-validation" novalidate>
-              <div class="col-md-6">
-                <label class="form-label" for="n">Name</label
-                ><input class="form-control" id="n" required />
-                <div class="invalid-feedback">Enter your name.</div>
-              </div>
-              <div class="col-md-6">
-                <label class="form-label" for="e">Email</label
-                ><input class="form-control" id="e" type="email" required />
-                <div class="invalid-feedback">Enter a valid email address.</div>
-              </div>
-              <div class="col-12">
-                <label class="form-label" for="t">Topic</label
-                ><select class="form-select" id="t" required>
-                  <option value="">Choose...</option>
-                  <option>Product question</option>
-                  <option>Feedback</option>
-                  <option>Other</option>
-                </select>
-                <div class="invalid-feedback">Choose a topic.</div>
-              </div>
-              <div class="col-12">
-                <label class="form-label" for="m"
-                  >Message <small id="cnt" class="text-muted">0/500</small></label
-                ><textarea
-                  class="form-control"
-                  id="m"
-                  rows="5"
-                  minlength="10"
-                  maxlength="500"
-                  required
-                ></textarea>
-                <div class="invalid-feedback">Write at least 10 characters.</div>
-              </div>
-              <div class="col-12"><button class="btn btn-teal">Send message</button></div>
-            </form>
+        <h2>Do you have a query?</h2>
+        <p class="mb-4">
+          For general advice, feedback, or product and health questions, reach out in the way that
+          suits you.
+        </p>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="card-x c-card">
+              <svg class="c-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="M3 7l9 6 9-6" />
+              </svg>
+              <h3>Email us</h3>
+              <p>Health or product questions and feedback</p>
+              <a href="#message">Send a message below</a>
+            </div>
           </div>
-          <div class="col-lg-5">
-            <div class="card-x">
-              <h2 class="h5">Project team</h2>
-              <p>Email: group.imd318@example.com<br />Faculty of Information Management, UiTM</p>
-              <h2 class="h5">Official Blackmores Malaysia</h2>
-              <p class="mb-2">
-                For real product enquiries, use the contact options on the official website.
-              </p>
+          <div class="col-md-4">
+            <div class="card-x c-card">
+              <svg class="c-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"
+                />
+              </svg>
+              <h3>Call us</h3>
+              <p>Health or product queries and feedback</p>
+              <a href="tel:+60350228263">03-5022 8263</a>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card-x c-card">
+              <svg class="c-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+              <h3>Find us in store</h3>
+              <p>See the official retailer list</p>
               <a
-                class="btn btn-dark rounded-pill"
-                href="https://www.blackmores.com/en-my"
+                href="https://www.blackmores.com/en-my/where-to-find-us"
                 target="_blank"
                 rel="noopener"
-                >Open blackmores.com/en-my</a
+                >Where to buy</a
               >
+            </div>
+          </div>
+        </div>
+        <p class="mt-3 mb-0">
+          Or
+          <a href="https://www.blackmores.com/en-my/contact-form" target="_blank" rel="noopener"
+            >complete the official enquiry form</a
+          >.
+        </p>
+        <p class="small text-muted mt-2">
+          Official contact details are taken from
+          <a href="https://www.blackmores.com/en-my/contact-us" target="_blank" rel="noopener"
+            >blackmores.com/en-my/contact-us</a
+          >.
+        </p>
+      </section>
+      <section class="band">
+        <div class="container">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-6">
+              <h2>Wondering which supplements are best for you?</h2>
+              <p>
+                Blackmores says its team can help with everything from how to take your vitamins to
+                choosing supplements for you and your family. Start with our two tools below.
+              </p>
+              <a class="btn btn-teal me-2" href="health-calculator.html">Health Calculator</a
+              ><a class="btn btn-dark rounded-pill" href="health-hub.html">Health Hub</a>
+            </div>
+            <div class="col-lg-6">
+              <div class="card-x">
+                <h3 class="h5">Ask for advice</h3>
+                <p class="mb-1">Phone: <a href="tel:+60350228263">03-5022 8263</a></p>
+                <p class="small mb-0">
+                  Official Blackmores Health Advisory line. Always speak to a healthcare
+                  professional before starting a new supplement.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="container py-5">
+        <h2 class="mb-3">Learn more</h2>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="card-x c-card">
+              <svg class="c-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="9" cy="8" r="3" />
+                <path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6" />
+                <path d="M17 8h4M19 6v4" />
+              </svg>
+              <h3>Work with us</h3>
+              <p>Explore careers at the Blackmores Group.</p>
+              <a
+                href="https://hcpo.fa.ap1.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001/"
+                target="_blank"
+                rel="noopener"
+                >Learn more</a
+              >
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card-x c-card">
+              <svg class="c-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="16" rx="2" />
+                <path d="M8 9h8M8 13h8M8 17h5" />
+              </svg>
+              <h3>Newsroom</h3>
+              <p>See what Blackmores is up to.</p>
+              <a href="https://www.blackmores.com/en-my/our-newsroom" target="_blank" rel="noopener"
+                >Learn more</a
+              >
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card-x c-card">
+              <svg class="c-ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+              <h3>Malaysia office</h3>
+              <p class="mb-1">
+                Unit No. 7-05-01, Level 5, Tower 7, UOA Business Park, No. 1, Jalan Pengaturcara,
+                Section U1, 40150 Shah Alam, Selangor
+              </p>
+              <a href="tel:+60350228263">03-5022 8263</a>
+            </div>
+          </div>
+        </div>
+        <p class="mt-3 mb-0">
+          Looking for quick answers first? Visit our <a href="faq.html">FAQ page</a>.
+        </p>
+      </section>
+      <section class="band" id="message">
+        <div class="container">
+          <div class="row g-4">
+            <div class="col-lg-7">
+              <h2>Send us a message</h2>
+              <form id="cf" class="row g-3 needs-validation" novalidate>
+                <div class="col-md-6">
+                  <label class="form-label" for="n">Name</label
+                  ><input class="form-control" id="n" required />
+                  <div class="invalid-feedback">Enter your name.</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="e">Email</label
+                  ><input class="form-control" id="e" type="email" required />
+                  <div class="invalid-feedback">Enter a valid email address.</div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="t">Topic</label
+                  ><select class="form-select" id="t" required>
+                    <option value="">Choose...</option>
+                    <option>Product question</option>
+                    <option>Feedback</option>
+                    <option>Other</option>
+                  </select>
+                  <div class="invalid-feedback">Choose a topic.</div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="m"
+                    >Message <small id="cnt" class="text-muted">0/500</small></label
+                  ><textarea
+                    class="form-control"
+                    id="m"
+                    rows="5"
+                    minlength="10"
+                    maxlength="500"
+                    required
+                  ></textarea>
+                  <div class="invalid-feedback">Write at least 10 characters.</div>
+                </div>
+                <div class="col-12"><button class="btn btn-teal">Send message</button></div>
+              </form>
+            </div>
+            <div class="col-lg-5">
+              <div class="card-x">
+                <h2 class="h5">Project team</h2>
+                <p>
+                  This form is a demo for our UiTM IMD318 project and does not send real messages.
+                </p>
+                <p class="mb-0">
+                  Email: group.imd318@example.com<br />Faculty of Information Management, UiTM
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -201,6 +336,7 @@
               <a href="../index.html">Home</a> | <a href="about.html">About Us</a> |
               <a href="products.html">Products</a> | <a href="health-hub.html">Health Hub</a> |
               <a href="health-calculator.html">Health Calculator</a> |
+              <a href="sustainability.html">Sustainability</a> | <a href="faq.html">FAQ</a> |
               <a href="contact.html">Contact Us</a>
             </p>
             <p class="small mb-0">
