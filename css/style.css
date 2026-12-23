@@ -623,3 +623,117 @@ html {
     scroll-behavior: auto;
   }
 }
+
+/* ---- Header clock ---- */
+.clock {
+  font-size: 0.95rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-align: center;
+}
+.clock .clk-time {
+  color: var(--teal);
+  font-variant-numeric: tabular-nums;
+}
+[data-bs-theme="dark"] .clock .clk-time {
+  color: var(--lt);
+}
+@media (max-width: 767px) {
+  .clock .clk-date {
+    display: none;
+  }
+}
+
+/* ---- Home tiles follow the theme ---- */
+[data-bs-theme="light"] .tile::before {
+  background: var(--gl);
+}
+[data-bs-theme="light"] a.tile,
+[data-bs-theme="light"] a.tile:hover {
+  color: var(--ink);
+}
+
+/* ---- Footer: contact block (like the Unilever banner), name list, site links ---- */
+.foot-cta {
+  padding: 2rem;
+  border-radius: 1rem;
+  color: #fff;
+  background: linear-gradient(135deg, #0b6d68, #0b3d3f);
+}
+.foot-cta h2 {
+  margin-bottom: 0.75rem;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+}
+.foot-cta p {
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+}
+.foot .btn-cta {
+  display: inline-block;
+  padding: 0.7rem 1.8rem;
+  border-radius: 2rem;
+  background: #fff;
+  color: #0b6d68;
+  font-weight: 700;
+  text-decoration: none;
+}
+.foot .btn-cta:hover {
+  background: var(--lt);
+  color: #04201f;
+}
+.foot ul li {
+  margin-bottom: 0.35rem;
+}
+
+/* ---- Find Us: 9 retailer boxes ---- */
+.store {
+  display: block;
+  height: 100%;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--soft);
+  text-decoration: none;
+  transition: transform 0.2s;
+}
+.store:hover {
+  transform: translateY(-4px);
+}
+.store-img {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 2;
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  border: 2px dashed var(--line);
+  border-radius: 0.75rem;
+  background: var(--bg);
+}
+.store-img span {
+  font-size: 0.8rem;
+  color: var(--tx);
+  opacity: 0.6;
+}
+.store-img img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0.75rem;
+  object-fit: contain;
+  background: var(--bg);
+}
+.store h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--tx);
+}
+.store small {
+  color: var(--teal);
+  font-weight: 700;
+}
+[data-bs-theme="dark"] .store small {
+  color: var(--lt);
+}
