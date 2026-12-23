@@ -2,7 +2,7 @@
 <!--
   Project : IMD318 Group Project, UiTM (student project, not the official Blackmores website)
   File    : pages/faq.html
-  Purpose : FAQ: searchable accordion of common questions
+  Purpose : FAQ and Find Us: searchable questions and 9 retailer boxes
 -->
 <html lang="en">
   <head>
@@ -12,7 +12,7 @@
       name="description"
       content="Student project (UiTM IMD318): Blackmores Malaysia corporate website. Frequently asked questions."
     />
-    <title>FAQ | Blackmores Malaysia (Student Project)</title>
+    <title>FAQ &amp; Find Us | Blackmores Malaysia (Student Project)</title>
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
       rel="stylesheet"
@@ -32,7 +32,10 @@
     <!-- HEADER: wordmark and full-screen menu button -->
     <header class="topbar">
       <div class="container d-flex justify-content-between align-items-center py-2">
-        <a class="brand" href="../index.html">Blackmores</a>
+        <a class="brand" href="../index.html">Blackmores</a
+        ><time class="clock" id="clock"
+          ><span class="clk-date"></span> <span class="clk-time"></span
+        ></time>
         <div class="d-flex align-items-center gap-2">
           <a class="back-btn" href="../index.html" aria-label="Back to Home"
             ><svg
@@ -77,7 +80,7 @@
           ><a class="menu-link" href="health-hub.html">Health Hub</a
           ><a class="menu-link" href="health-calculator.html">Health Calculator</a
           ><a class="menu-link" href="sustainability.html">Sustainability</a
-          ><a class="menu-link active" href="faq.html">FAQ</a
+          ><a class="menu-link active" href="faq.html">FAQ &amp; Find Us</a
           ><a class="menu-link" href="contact.html">Contact Us</a>
         </nav>
         <a class="menu-ext" href="https://www.blackmores.com/en-my" target="_blank" rel="noopener"
@@ -97,13 +100,14 @@
     <main id="main">
       <section class="page-head">
         <div class="container">
-          <h1>Frequently Asked Questions</h1>
+          <h1>FAQ &amp; Find Us</h1>
           <p class="lead mb-0">
-            Quick answers about products, quality and using supplements safely.
+            Answers to common questions, and where to buy genuine Blackmores products.
           </p>
         </div>
       </section>
-      <section class="container py-4">
+      <section class="container py-4" id="faq">
+        <h2 class="mb-3">Frequently Asked Questions</h2>
         <div class="row g-2 mb-3 align-items-end">
           <div class="col-md-6">
             <label class="form-label" for="faqQ">Search the questions</label
@@ -120,11 +124,11 @@
         </div>
         <div class="accordion" id="fq">
           <div class="accordion-item">
-            <h2 class="accordion-header">
+            <h3 class="accordion-header">
               <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#f0">
                 Where does Blackmores source its ingredients?
               </button>
-            </h2>
+            </h3>
             <div id="f0" class="accordion-collapse collapse show" data-bs-parent="#fq">
               <div class="accordion-body">
                 Blackmores says it works with leading raw-material suppliers and has a sourcing team
@@ -134,7 +138,7 @@
             </div>
           </div>
           <div class="accordion-item">
-            <h2 class="accordion-header">
+            <h3 class="accordion-header">
               <button
                 class="accordion-button collapsed"
                 data-bs-toggle="collapse"
@@ -142,7 +146,7 @@
               >
                 Are all Blackmores products halal certified?
               </button>
-            </h2>
+            </h3>
             <div id="f1" class="accordion-collapse collapse" data-bs-parent="#fq">
               <div class="accordion-body">
                 Blackmores says the majority of its products are halal certified, and the
@@ -153,7 +157,7 @@
             </div>
           </div>
           <div class="accordion-item">
-            <h2 class="accordion-header">
+            <h3 class="accordion-header">
               <button
                 class="accordion-button collapsed"
                 data-bs-toggle="collapse"
@@ -161,7 +165,7 @@
               >
                 Can I take all my supplements together?
               </button>
-            </h2>
+            </h3>
             <div id="f2" class="accordion-collapse collapse" data-bs-parent="#fq">
               <div class="accordion-body">
                 Blackmores says it is safe to take supplements together. If you have a sensitive
@@ -170,15 +174,15 @@
             </div>
           </div>
           <div class="accordion-item">
-            <h2 class="accordion-header">
+            <h3 class="accordion-header">
               <button
                 class="accordion-button collapsed"
                 data-bs-toggle="collapse"
                 data-bs-target="#f3"
               >
-                Can I take supplements with my medicines?
+                Can I take my supplements with medicines?
               </button>
-            </h2>
+            </h3>
             <div id="f3" class="accordion-collapse collapse" data-bs-parent="#fq">
               <div class="accordion-body">
                 Blackmores advises against taking medicines and supplements at the same time and
@@ -188,7 +192,7 @@
             </div>
           </div>
           <div class="accordion-item">
-            <h2 class="accordion-header">
+            <h3 class="accordion-header">
               <button
                 class="accordion-button collapsed"
                 data-bs-toggle="collapse"
@@ -196,7 +200,7 @@
               >
                 Can pregnant or breastfeeding women take Blackmores products?
               </button>
-            </h2>
+            </h3>
             <div id="f4" class="accordion-collapse collapse" data-bs-parent="#fq">
               <div class="accordion-body">
                 Not every product is suitable. Blackmores has a product made for pregnancy and
@@ -206,7 +210,7 @@
             </div>
           </div>
           <div class="accordion-item">
-            <h2 class="accordion-header">
+            <h3 class="accordion-header">
               <button
                 class="accordion-button collapsed"
                 data-bs-toggle="collapse"
@@ -214,7 +218,7 @@
               >
                 Is Blackmores a B Corp?
               </button>
-            </h2>
+            </h3>
             <div id="f5" class="accordion-collapse collapse" data-bs-parent="#fq">
               <div class="accordion-body">
                 Yes. Blackmores is a certified B Corp and reports an overall B Impact score of 81.0,
@@ -223,16 +227,36 @@
             </div>
           </div>
           <div class="accordion-item">
-            <h2 class="accordion-header">
+            <h3 class="accordion-header">
               <button
                 class="accordion-button collapsed"
                 data-bs-toggle="collapse"
                 data-bs-target="#f6"
               >
+                What is the Blackmores story?
+              </button>
+            </h3>
+            <div id="f6" class="accordion-collapse collapse" data-bs-parent="#fq">
+              <div class="accordion-body">
+                Blackmores was founded in 1932 and is a natural health company with Australian
+                heritage, now a subsidiary of Kirin Holdings and operating in 11 markets across
+                Asia-Pacific and Greater China. Its 2025 to 2027 vision is to connect 1 billion
+                people to the healing power of nature. Its brands include Blackmores, BioCeuticals
+                and Blackmores Institute.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                data-bs-toggle="collapse"
+                data-bs-target="#f7"
+              >
                 How does Blackmores check the quality of its products?
               </button>
-            </h2>
-            <div id="f6" class="accordion-collapse collapse" data-bs-parent="#fq">
+            </h3>
+            <div id="f7" class="accordion-collapse collapse" data-bs-parent="#fq">
               <div class="accordion-body">
                 Blackmores says every product passes more than 30 quality checks during
                 manufacturing and that a sample from every batch is kept for ongoing testing.
@@ -240,16 +264,16 @@
             </div>
           </div>
           <div class="accordion-item">
-            <h2 class="accordion-header">
+            <h3 class="accordion-header">
               <button
                 class="accordion-button collapsed"
                 data-bs-toggle="collapse"
-                data-bs-target="#f7"
+                data-bs-target="#f8"
               >
                 How do I know a product is genuine?
               </button>
-            </h2>
-            <div id="f7" class="accordion-collapse collapse" data-bs-parent="#fq">
+            </h3>
+            <div id="f8" class="accordion-collapse collapse" data-bs-parent="#fq">
               <div class="accordion-body">
                 Registered health supplements in Malaysia must show a Ministry of Health
                 registration number on the pack. Blackmores also points to the Farmatag hologram
@@ -258,16 +282,16 @@
             </div>
           </div>
           <div class="accordion-item">
-            <h2 class="accordion-header">
+            <h3 class="accordion-header">
               <button
                 class="accordion-button collapsed"
                 data-bs-toggle="collapse"
-                data-bs-target="#f8"
+                data-bs-target="#f9"
               >
                 Can I take more or less than the recommended dose?
               </button>
-            </h2>
-            <div id="f8" class="accordion-collapse collapse" data-bs-parent="#fq">
+            </h3>
+            <div id="f9" class="accordion-collapse collapse" data-bs-parent="#fq">
               <div class="accordion-body">
                 Follow the dose on the label. If you think you need a different amount, speak to a
                 healthcare professional about your situation first.
@@ -275,16 +299,33 @@
             </div>
           </div>
           <div class="accordion-item">
-            <h2 class="accordion-header">
+            <h3 class="accordion-header">
               <button
                 class="accordion-button collapsed"
                 data-bs-toggle="collapse"
-                data-bs-target="#f9"
+                data-bs-target="#f10"
+              >
+                Who can I ask about supplements for me and my family?
+              </button>
+            </h3>
+            <div id="f10" class="accordion-collapse collapse" data-bs-parent="#fq">
+              <div class="accordion-body">
+                You can call the Blackmores Health Advisory line on 03-5022 8263 or use the official
+                contact page. A doctor or pharmacist can also advise you.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                data-bs-toggle="collapse"
+                data-bs-target="#f11"
               >
                 Can I take supplements with tea or coffee?
               </button>
-            </h2>
-            <div id="f9" class="accordion-collapse collapse" data-bs-parent="#fq">
+            </h3>
+            <div id="f11" class="accordion-collapse collapse" data-bs-parent="#fq">
               <div class="accordion-body">
                 Blackmores suggests leaving about one hour before or after tea or coffee, because
                 caffeine may affect how well some vitamins are absorbed.
@@ -292,16 +333,16 @@
             </div>
           </div>
           <div class="accordion-item">
-            <h2 class="accordion-header">
+            <h3 class="accordion-header">
               <button
                 class="accordion-button collapsed"
                 data-bs-toggle="collapse"
-                data-bs-target="#f10"
+                data-bs-target="#f12"
               >
                 Is this the official Blackmores website?
               </button>
-            </h2>
-            <div id="f10" class="accordion-collapse collapse" data-bs-parent="#fq">
+            </h3>
+            <div id="f12" class="accordion-collapse collapse" data-bs-parent="#fq">
               <div class="accordion-body">
                 No. This is a student project for UiTM IMD318. For real orders, advice or product
                 questions, use the official Blackmores Malaysia website.
@@ -319,218 +360,235 @@
           >. General information only, not medical advice.
         </p>
       </section>
+      <section class="band" id="find-us">
+        <div class="container">
+          <h2>Where to find us</h2>
+          <p class="mb-4">
+            Find out where to buy genuine Blackmores vitamins and supplements from the official list
+            of Malaysian retailers.
+          </p>
+          <!-- To add a logo: save it in images/stores/ using the file name in each card (e.g. shopee.png). To change a link, edit the href of the card. -->
+          <div class="row g-3">
+            <div class="col-6 col-lg-4">
+              <a
+                class="store"
+                href="https://shopee.com.my/blackmores.os"
+                target="_blank"
+                rel="noopener"
+                ><div class="store-img">
+                  <span>Add logo here</span
+                  ><img
+                    src="../images/stores/shopee.png"
+                    alt="Shopee logo"
+                    onload="this.previousElementSibling.hidden=true"
+                    onerror="this.remove()"
+                  />
+                </div>
+                <h3>Shopee</h3>
+                <small>Shop Blackmores</small></a
+              >
+            </div>
+            <div class="col-6 col-lg-4">
+              <a
+                class="store"
+                href="https://www.lazada.com.my/shop/blackmores-official-store/"
+                target="_blank"
+                rel="noopener"
+                ><div class="store-img">
+                  <span>Add logo here</span
+                  ><img
+                    src="../images/stores/lazada.png"
+                    alt="Lazada logo"
+                    onload="this.previousElementSibling.hidden=true"
+                    onerror="this.remove()"
+                  />
+                </div>
+                <h3>Lazada</h3>
+                <small>Shop Blackmores</small></a
+              >
+            </div>
+            <div class="col-6 col-lg-4">
+              <a
+                class="store"
+                href="https://www.watsons.com.my/all-brands/b/153130/blackmores"
+                target="_blank"
+                rel="noopener"
+                ><div class="store-img">
+                  <span>Add logo here</span
+                  ><img
+                    src="../images/stores/watsons.png"
+                    alt="Watsons logo"
+                    onload="this.previousElementSibling.hidden=true"
+                    onerror="this.remove()"
+                  />
+                </div>
+                <h3>Watsons</h3>
+                <small>Shop Blackmores</small></a
+              >
+            </div>
+            <div class="col-6 col-lg-4">
+              <a
+                class="store"
+                href="https://www.blackmores.com/en-my/where-to-find-us"
+                target="_blank"
+                rel="noopener"
+                ><div class="store-img">
+                  <span>Add logo here</span
+                  ><img
+                    src="../images/stores/guardian.png"
+                    alt="Guardian logo"
+                    onload="this.previousElementSibling.hidden=true"
+                    onerror="this.remove()"
+                  />
+                </div>
+                <h3>Guardian</h3>
+                <small>See official list</small></a
+              >
+            </div>
+            <div class="col-6 col-lg-4">
+              <a
+                class="store"
+                href="https://estore.caring2u.com/collections/blackmores"
+                target="_blank"
+                rel="noopener"
+                ><div class="store-img">
+                  <span>Add logo here</span
+                  ><img
+                    src="../images/stores/caring.png"
+                    alt="CARiNG Pharmacy logo"
+                    onload="this.previousElementSibling.hidden=true"
+                    onerror="this.remove()"
+                  />
+                </div>
+                <h3>CARiNG Pharmacy</h3>
+                <small>Shop Blackmores</small></a
+              >
+            </div>
+            <div class="col-6 col-lg-4">
+              <a
+                class="store"
+                href="https://www.blackmores.com/en-my/where-to-find-us"
+                target="_blank"
+                rel="noopener"
+                ><div class="store-img">
+                  <span>Add logo here</span
+                  ><img
+                    src="../images/stores/big-pharmacy.png"
+                    alt="BIG Pharmacy logo"
+                    onload="this.previousElementSibling.hidden=true"
+                    onerror="this.remove()"
+                  />
+                </div>
+                <h3>BIG Pharmacy</h3>
+                <small>See official list</small></a
+              >
+            </div>
+            <div class="col-6 col-lg-4">
+              <a
+                class="store"
+                href="https://www.blackmores.com/en-my/where-to-find-us"
+                target="_blank"
+                rel="noopener"
+                ><div class="store-img">
+                  <span>Add logo here</span
+                  ><img
+                    src="../images/stores/alpro.png"
+                    alt="Alpro Pharmacy logo"
+                    onload="this.previousElementSibling.hidden=true"
+                    onerror="this.remove()"
+                  />
+                </div>
+                <h3>Alpro Pharmacy</h3>
+                <small>See official list</small></a
+              >
+            </div>
+            <div class="col-6 col-lg-4">
+              <a
+                class="store"
+                href="https://www.blackmores.com/en-my/where-to-find-us"
+                target="_blank"
+                rel="noopener"
+                ><div class="store-img">
+                  <span>Add logo here</span
+                  ><img
+                    src="../images/stores/healthlane.png"
+                    alt="Healthlane Pharmacy logo"
+                    onload="this.previousElementSibling.hidden=true"
+                    onerror="this.remove()"
+                  />
+                </div>
+                <h3>Healthlane Pharmacy</h3>
+                <small>See official list</small></a
+              >
+            </div>
+            <div class="col-6 col-lg-4">
+              <a
+                class="store"
+                href="https://www.blackmores.com/en-my/where-to-find-us"
+                target="_blank"
+                rel="noopener"
+                ><div class="store-img">
+                  <span>Add logo here</span
+                  ><img
+                    src="../images/stores/sunway-multicare.png"
+                    alt="Sunway Multicare logo"
+                    onload="this.previousElementSibling.hidden=true"
+                    onerror="this.remove()"
+                  />
+                </div>
+                <h3>Sunway Multicare</h3>
+                <small>See official list</small></a
+              >
+            </div>
+          </div>
+          <p class="mt-4 mb-0">
+            <a
+              href="https://www.blackmores.com/en-my/where-to-find-us"
+              target="_blank"
+              rel="noopener"
+              >See the full official retailer list</a
+            >
+          </p>
+        </div>
+      </section>
     </main>
     <!-- FOOTER -->
     <footer class="foot">
       <div class="container py-5">
-        <div class="row g-4">
-          <div class="col-md-4">
-            <h2 class="h6">Share this page</h2>
-            <div class="foot-icons">
-              <a
-                class="soc"
-                data-share="fb"
-                href="#"
-                aria-label="Share this page on Facebook"
-                title="Share on Facebook"
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.5V11H7v4h2.5v7h4v-7h3l.5-4h-3.5V8.8c0-.5.2-.8 1-.8z"
-                    fill="currentColor"
-                  /></svg></a
-              ><a
-                class="soc"
-                data-share="x"
-                href="#"
-                aria-label="Share this page on X"
-                title="Share on X"
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M5 4l14 16M19 4L5 20"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                  /></svg></a
-              ><a
-                class="soc"
-                data-share="in"
-                href="#"
-                aria-label="Share this page on LinkedIn"
-                title="Share on LinkedIn"
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <rect
-                    x="3"
-                    y="3"
-                    width="18"
-                    height="18"
-                    rx="3"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  />
-                  <path
-                    d="M8 10.5V16M8 7.6v.01M12 16v-5.5m0 2.5c0-1.8 1.2-2.7 2.7-2.7s2.3 1 2.3 2.7V16"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                  /></svg></a
-              ><a
-                class="soc"
-                data-share="mail"
-                href="#"
-                aria-label="Share this page on E-mail"
-                title="Share on E-mail"
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <rect
-                    x="3"
-                    y="5"
-                    width="18"
-                    height="14"
-                    rx="2"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  />
-                  <path
-                    d="M3 7l9 6 9-6"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                  /></svg
-              ></a>
-            </div>
-            <h2 class="h6 mt-3">Connect with us</h2>
-            <div class="foot-icons">
-              <a
-                class="soc"
-                href="https://www.facebook.com/BlackmoresMalaysia/"
-                target="_blank"
-                rel="noopener"
-                aria-label="Blackmores Malaysia on Facebook"
-                title="Facebook"
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.5V11H7v4h2.5v7h4v-7h3l.5-4h-3.5V8.8c0-.5.2-.8 1-.8z"
-                    fill="currentColor"
-                  /></svg></a
-              ><a
-                class="soc"
-                href="https://www.instagram.com/blackmoresmy/"
-                target="_blank"
-                rel="noopener"
-                aria-label="Blackmores Malaysia on Instagram"
-                title="Instagram"
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <rect
-                    x="3"
-                    y="3"
-                    width="18"
-                    height="18"
-                    rx="5"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  />
-                  <circle
-                    cx="12"
-                    cy="12"
-                    r="4"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  />
-                  <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" /></svg></a
-              ><a
-                class="soc"
-                href="https://www.tiktok.com/@blackmores_malaysia"
-                target="_blank"
-                rel="noopener"
-                aria-label="Blackmores Malaysia on TikTok"
-                title="TikTok"
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5M14 4c.4 2.3 2 3.8 4.5 4"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  /></svg></a
-              ><a
-                class="soc"
-                href="https://www.youtube.com/@BlackmoresMalaysia"
-                target="_blank"
-                rel="noopener"
-                aria-label="Blackmores Malaysia on YouTube"
-                title="YouTube"
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <rect
-                    x="2"
-                    y="5"
-                    width="20"
-                    height="14"
-                    rx="4"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  />
-                  <path d="M10 9l5 3-5 3z" fill="currentColor" /></svg></a
-              ><a
-                class="soc"
-                href="https://www.linkedin.com/company/blackmores"
-                target="_blank"
-                rel="noopener"
-                aria-label="Blackmores Malaysia on LinkedIn"
-                title="LinkedIn"
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <rect
-                    x="3"
-                    y="3"
-                    width="18"
-                    height="18"
-                    rx="3"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  />
-                  <path
-                    d="M8 10.5V16M8 7.6v.01M12 16v-5.5m0 2.5c0-1.8 1.2-2.7 2.7-2.7s2.3 1 2.3 2.7V16"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                  /></svg
-              ></a>
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-5">
+            <div class="foot-cta">
+              <h2>Contact us</h2>
+              <p>
+                Get in touch with the Blackmores Malaysia team for product questions, health advice
+                and feedback.
+              </p>
+              <a class="btn-cta" href="contact.html">Contact us</a>
             </div>
           </div>
-          <div class="col-md-4">
+          <div class="col-lg-4 col-md-6">
             <h2 class="h6">Prepared by</h2>
-            <p class="small mb-0">
-              Ahmad (2024XXXXXX), group leader<br />Member 2 (2024XXXXXX), HTML and CSS<br />Member
-              3 (2024XXXXXX), JavaScript<br />Member 4 (2024XXXXXX), content<br />group.imd318@example.com
-            </p>
+            <ul class="list-unstyled small mb-0">
+              <li>Muhammad Syahmi Bin Zaidi (2024202226)</li>
+              <li>Muhammad Aqif Bin Juhari (2024435404)</li>
+              <li>Siti Hawa Ramadani (2024276682)</li>
+              <li>Umairah Naqeebah Binti Ismail (2024201234)</li>
+              <li>Huda Syuhada Binti Kaharuddin (2024274732)</li>
+              <li>Nur Insyirah Hanim Binti Khairy (2024416002)</li>
+            </ul>
           </div>
-          <div class="col-md-4">
+          <div class="col-lg-3 col-md-6">
             <h2 class="h6">Site</h2>
-            <p class="small mb-1">
-              <a href="../index.html">Home</a> | <a href="about.html">About Us</a> |
-              <a href="products.html">Products</a> | <a href="health-hub.html">Health Hub</a> |
-              <a href="health-calculator.html">Health Calculator</a> |
-              <a href="sustainability.html">Sustainability</a> | <a href="faq.html">FAQ</a> |
-              <a href="contact.html">Contact Us</a>
-            </p>
-            <p class="small mb-0">
-              Created: 1 December 2026<br />Last updated: 19 December 2026<br />Reference design:
-              <a href="https://www.unilever.com.my/" target="_blank" rel="noopener"
-                >unilever.com.my</a
-              ><br />Content reference:
-              <a href="https://www.blackmores.com/en-my" target="_blank" rel="noopener"
-                >blackmores.com/en-my</a
-              >
-            </p>
+            <ul class="list-unstyled small mb-0">
+              <li><a href="../index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="products.html">Products</a></li>
+              <li><a href="health-hub.html">Health Hub</a></li>
+              <li><a href="health-calculator.html">Health Calculator</a></li>
+              <li><a href="sustainability.html">Sustainability</a></li>
+              <li><a href="faq.html">FAQ &amp; Find Us</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+            </ul>
           </div>
         </div>
         <hr />
