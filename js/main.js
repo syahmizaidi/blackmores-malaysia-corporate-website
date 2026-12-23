@@ -78,4 +78,30 @@
     }),
   );
   document.querySelectorAll(".reveal").forEach((e) => io.observe(e));
+
+  // ---- Live clock (Malaysia time) in the header ----
+  const clk = document.getElementById("clock");
+  if (clk) {
+    const dFmt = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Kuala_Lumpur",
+      weekday: "short",
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    });
+    const tFmt = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Kuala_Lumpur",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    });
+    const tick = () => {
+      const now = new Date();
+      clk.querySelector(".clk-date").textContent = dFmt.format(now);
+      clk.querySelector(".clk-time").textContent = tFmt.format(now) + " MYT";
+    };
+    tick();
+    setInterval(tick, 1000);
+  }
 })();
