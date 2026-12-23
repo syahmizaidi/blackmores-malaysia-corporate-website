@@ -41,10 +41,5 @@
       };
     });
   }
-
-  $("refs").innerHTML = ARTS.map(
-    (a) =>
-      `<li class="mb-1">${a.ref} <a href="${a.url}" target="_blank" rel="noopener">${a.url}</a></li>`,
-  ).join("");
   draw();
 })();
