@@ -2,7 +2,7 @@
 <!--
   Project : IMD318 Group Project, UiTM (student project, not the official Blackmores website)
   File    : pages/about.html
-  Purpose : About Us: story, values, journey accordion
+  Purpose : About Us: introduction, history timeline, guiding principles and core values
 -->
 <html lang="en">
   <head>
@@ -105,98 +105,252 @@
         </div>
       </section>
       <section class="container py-5">
-        <div class="row g-4">
+        <div class="row g-4 align-items-center">
           <div class="col-lg-6 reveal">
-            <h2>Our story</h2>
+            <h2>Who is Blackmores?</h2>
             <p>
-              Blackmores began in Australia and has more than 90 years of naturopathy heritage.
-              Today it offers vitamins, minerals and herbal products to families across Asia,
-              including Malaysia.
+              Blackmores is a leading Australian natural wellbeing company. Founded in 1932, it
+              combines knowledge of nature and science to deliver high-quality, evidence-based
+              health solutions to people everywhere, every day.
             </p>
-            <h2>Who we serve</h2>
             <p>
-              Adults and families in Malaysia who want to look after their health with trusted,
-              evidence-based products.
+              For over 90 years the company has been guided by the principles of naturopathy and
+              evidence-based medicine, growing from a small naturopathic practice into a household
+              name across Asia-Pacific, including Malaysia.
             </p>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="badge badge-h fs-6">Founded 1932</span
+              ><span class="badge badge-h fs-6">90+ years of expertise</span
+              ><span class="badge badge-h fs-6">In Malaysia since 1976</span
+              ><span class="badge badge-h fs-6">Certified B Corp</span>
+            </div>
           </div>
           <div class="col-lg-6 reveal">
+            <div class="store-img about-img">
+              <span>Add image here</span
+              ><img
+                src="../images/about/intro.jpg"
+                alt="Blackmores introduction image"
+                onload="this.previousElementSibling.hidden=true;this.parentElement.classList.add('loaded')"
+                onerror="this.remove()"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="band" id="history">
+        <div class="container">
+          <h2 class="mb-4">Our history</h2>
+          <div class="row g-4">
+            <div class="col-lg-4 reveal">
+              <div class="store-img about-img">
+                <span>Add image here</span
+                ><img
+                  src="../images/about/history.jpg"
+                  alt="Maurice Blackmore, founder of Blackmores"
+                  onload="this.previousElementSibling.hidden=true;this.parentElement.classList.add('loaded')"
+                  onerror="this.remove()"
+                />
+              </div>
+              <p class="mt-3 mb-0">
+                Maurice Blackmore understood that you cannot have healthy people without a healthy
+                planet, an idea that still guides the company today.
+              </p>
+            </div>
+            <div class="col-lg-8">
+              <ol class="tl">
+                <li class="reveal">
+                  <b>1932</b>
+                  <p>
+                    Founded by naturopath Maurice Blackmore (1906 to 1977), an English immigrant
+                    whose ideas on natural health, preventive medicine and the environment were
+                    radical for their time.
+                  </p>
+                </li>
+                <li class="reveal">
+                  <b>1938</b>
+                  <p>
+                    Maurice opens one of Australia's first health food stores in Brisbane and helps
+                    set up the country's first naturopathic colleges and associations.
+                  </p>
+                </li>
+                <li class="reveal">
+                  <b>1962</b>
+                  <p>
+                    Blackmores becomes a private company on 1 February 1962, taking over the family
+                    business.
+                  </p>
+                </li>
+                <li class="reveal">
+                  <b>1975</b>
+                  <p>
+                    Maurice's son Marcus Blackmore takes the reins and builds the company into a
+                    world leader in natural health.
+                  </p>
+                </li>
+                <li class="reveal">
+                  <b>1976</b>
+                  <p>
+                    Blackmores launches in Singapore and Malaysia, the start of its journey in Asia.
+                  </p>
+                </li>
+                <li class="reveal">
+                  <b>1985</b>
+                  <p>
+                    Blackmores lists on the Australian Stock Exchange and starts its first
+                    naturopathic advisory service.
+                  </p>
+                </li>
+                <li class="reveal">
+                  <b>2012</b>
+                  <p>
+                    Blackmores Institute is established as a centre of excellence for knowledge and
+                    research.
+                  </p>
+                </li>
+                <li class="reveal">
+                  <b>2017</b>
+                  <p>
+                    Blackmores Institute signs agreements with the Malaysian Pharmaceutical Society,
+                    Universiti Kebangsaan Malaysia and Taylor's University to build knowledge in
+                    Malaysia.
+                  </p>
+                </li>
+                <li class="reveal">
+                  <b>2020</b>
+                  <p>The Blackmores Group commits to Net Zero carbon emissions by 2030.</p>
+                </li>
+                <li class="reveal">
+                  <b>2022</b>
+                  <p>The company celebrates its 90th anniversary.</p>
+                </li>
+                <li class="reveal">
+                  <b>2025</b>
+                  <p>All Blackmores brands become B Corp certified.</p>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="container py-5" id="principles">
+        <h2 class="mb-4">Our guiding principles</h2>
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-5 reveal">
+            <div class="store-img about-img">
+              <span>Add image here</span
+              ><img
+                src="../images/about/principles.jpg"
+                alt="Blackmores guiding principles image"
+                onload="this.previousElementSibling.hidden=true;this.parentElement.classList.add('loaded')"
+                onerror="this.remove()"
+              />
+            </div>
+          </div>
+          <div class="col-lg-7">
             <div class="row g-3">
-              <div class="col-sm-6">
+              <div class="col-12 reveal">
                 <div class="card-x">
-                  <h3 class="h5">Heritage</h3>
-                  <p>Nine decades of naturopathy expertise.</p>
+                  <h3>Vision</h3>
+                  <p class="mb-0">
+                    Every person on Earth connected with the healing power of nature.
+                  </p>
                 </div>
               </div>
-              <div class="col-sm-6">
+              <div class="col-12 reveal">
                 <div class="card-x">
-                  <h3 class="h5">Quality</h3>
-                  <p>Products made with strict quality standards.</p>
+                  <h3>Mission</h3>
+                  <p class="mb-0">
+                    To bring together knowledge of nature and science to provide quality health
+                    solutions for people and their pets, everywhere and every day.
+                  </p>
                 </div>
               </div>
-              <div class="col-sm-6">
+              <div class="col-12 reveal">
                 <div class="card-x">
-                  <h3 class="h5">Science</h3>
-                  <p>Formulas guided by evidence and tradition.</p>
-                </div>
-              </div>
-              <div class="col-sm-6">
-                <div class="card-x">
-                  <h3 class="h5">Sustainability</h3>
-                  <p>Certified B Corp, aiming for Net Zero by 2030.</p>
+                  <h3>Purpose</h3>
+                  <p class="mb-0">
+                    To give people the choice to make healthy living a natural part of each day.
+                  </p>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </section>
-      <section class="band">
+      <section class="band" id="values">
         <div class="container">
-          <h2 class="mb-3">Our journey</h2>
-          <div class="accordion" id="tl">
-            <div class="accordion-item">
-              <h3 class="accordion-header">
-                <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#l1">
-                  Founding
-                </button>
-              </h3>
-              <div id="l1" class="accordion-collapse collapse show" data-bs-parent="#tl">
-                <div class="accordion-body">Founded by naturopath Maurice Blackmore in Sydney.</div>
+          <h2 class="mb-1">Our core values</h2>
+          <p class="mb-4">
+            Known as PIRLS, these five values shape how Blackmores works and makes decisions.
+          </p>
+          <div class="row g-3 align-items-stretch">
+            <div class="col-lg-4 reveal">
+              <div class="store-img about-img">
+                <span>Add image here</span
+                ><img
+                  src="../images/about/values.jpg"
+                  alt="Blackmores core values image"
+                  onload="this.previousElementSibling.hidden=true;this.parentElement.classList.add('loaded')"
+                  onerror="this.remove()"
+                />
               </div>
             </div>
-            <div class="accordion-item">
-              <h3 class="accordion-header">
-                <button
-                  class="accordion-button collapsed"
-                  data-bs-toggle="collapse"
-                  data-bs-target="#l2"
-                >
-                  Growth in Asia
-                </button>
-              </h3>
-              <div id="l2" class="accordion-collapse collapse" data-bs-parent="#tl">
-                <div class="accordion-body">Expanded across Asia, including Malaysia.</div>
-              </div>
-            </div>
-            <div class="accordion-item">
-              <h3 class="accordion-header">
-                <button
-                  class="accordion-button collapsed"
-                  data-bs-toggle="collapse"
-                  data-bs-target="#l3"
-                >
-                  Today
-                </button>
-              </h3>
-              <div id="l3" class="accordion-collapse collapse" data-bs-parent="#tl">
-                <div class="accordion-body">
-                  B Corp certified and working towards Net Zero by 2030.
+            <div class="col-lg-8">
+              <div class="row g-3">
+                <div class="col-sm-6 col-lg-6 reveal">
+                  <div class="card-x pirls">
+                    <span class="letter" aria-hidden="true">P</span>
+                    <h3>Passion for Natural Health</h3>
+                    <p class="mb-0">
+                      Belief in a natural, holistic approach to health inspires excellence in
+                      everything we do.
+                    </p>
+                  </div>
+                </div>
+                <div class="col-sm-6 col-lg-6 reveal">
+                  <div class="card-x pirls">
+                    <span class="letter" aria-hidden="true">I</span>
+                    <h3>Integrity</h3>
+                    <p class="mb-0">
+                      We are honest and trustworthy, and hold ourselves to the highest standards of
+                      personal, professional and business conduct.
+                    </p>
+                  </div>
+                </div>
+                <div class="col-sm-6 col-lg-6 reveal">
+                  <div class="card-x pirls">
+                    <span class="letter" aria-hidden="true">R</span>
+                    <h3>Respect</h3>
+                    <p class="mb-0">
+                      We treat each other with fairness, dignity and compassion, and we embrace
+                      diversity.
+                    </p>
+                  </div>
+                </div>
+                <div class="col-sm-6 col-lg-6 reveal">
+                  <div class="card-x pirls">
+                    <span class="letter" aria-hidden="true">L</span>
+                    <h3>Leadership</h3>
+                    <p class="mb-0">
+                      As a company, in teams and as individuals, we use our wisdom, experience and
+                      knowledge to inspire everyone to be their best.
+                    </p>
+                  </div>
+                </div>
+                <div class="col-sm-6 col-lg-6 reveal">
+                  <div class="card-x pirls">
+                    <span class="letter" aria-hidden="true">S</span>
+                    <h3>Social Responsibility</h3>
+                    <p class="mb-0">
+                      Our actions show care and compassion for our people, the wider community and
+                      the environment.
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-          <p class="small mt-3">
-            Competitors reviewed in our report: Swisse, Nature's Way and Vitahealth.
-          </p>
         </div>
       </section>
     </main>
