@@ -1,397 +1,290 @@
-<!doctype html>
-<!--
-  Project : IMD318 Group Project, UiTM (student project, not the official Blackmores website)
-  File    : pages/about.html
-  Purpose : About Us: introduction, history timeline, guiding principles and core values
--->
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Student project (UiTM IMD318): Blackmores Malaysia corporate website. About Us"
-    />
-    <title>About Us | Blackmores Malaysia (Student Project)</title>
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Nunito+Sans:wght@400;700&display=swap"
-      rel="stylesheet"
-    />
-    <link href="../css/style.css" rel="stylesheet" />
-    <script>
-      document.documentElement.classList.add("js");
-    </script>
-  </head>
-  <body>
-    <a class="visually-hidden-focusable" href="#main">Skip to content</a>
+/*
+ Project : IMD318 Group Project, UiTM (student project, not the official Blackmores website)
+ File    : js/products.js
+ Purpose : The 33 halal certified products: search, category filter and detail modal with tabs
+*/
 
-    <!-- HEADER: wordmark and full-screen menu button -->
-    <header class="topbar">
-      <div class="container d-flex justify-content-between align-items-center py-2">
-        <a class="brand" href="../index.html">Blackmores</a
-        ><time class="clock" id="clock"
-          ><span class="clk-date"></span> <span class="clk-time"></span
-        ></time>
-        <div class="d-flex align-items-center gap-2">
-          <a class="back-btn" href="../index.html" aria-label="Back to Home"
-            ><svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="3"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M15 5l-7 7 7 7" /></svg
-            >Back</a
-          ><button
-            class="menu-btn"
-            data-bs-toggle="offcanvas"
-            data-bs-target="#menu"
-            aria-controls="menu"
-          >
-            Menu
-          </button>
-        </div>
-      </div>
-    </header>
-    <!-- FULL-SCREEN MENU -->
-    <div class="offcanvas offcanvas-top h-100" id="menu" tabindex="-1" aria-label="Main menu">
-      <div class="offcanvas-header container">
-        <span class="brand text-white">Blackmores</span
-        ><button
-          class="btn-close btn-close-white"
-          data-bs-dismiss="offcanvas"
-          aria-label="Close menu"
-        ></button>
-      </div>
-      <div class="offcanvas-body container">
-        <nav aria-label="Main">
-          <a class="menu-link" href="../index.html">Home</a
-          ><a class="menu-link active" href="about.html">About Us</a
-          ><a class="menu-link" href="products.html">Products</a
-          ><a class="menu-link" href="health-hub.html">Health Hub</a
-          ><a class="menu-link" href="health-calculator.html">Health Calculator</a
-          ><a class="menu-link" href="sustainability.html">Sustainability</a
-          ><a class="menu-link" href="faq.html">FAQ &amp; Find Us</a
-          ><a class="menu-link" href="contact.html">Contact Us</a>
-        </nav>
-        <a class="menu-ext" href="https://www.blackmores.com/en-my" target="_blank" rel="noopener"
-          >Visit the official website</a
-        >
-        <div class="menu-tools mt-4">
-          <span>Theme</span>
-          <button class="btn btn-sm btn-line" data-theme="light">Light</button
-          ><button class="btn btn-sm btn-line" data-theme="dark">Dark</button>
-          <span class="ms-3">Text</span
-          ><button class="btn btn-sm btn-line" id="fMinus" aria-label="Smaller text">A-</button
-          ><button class="btn btn-sm btn-line" id="fPlus" aria-label="Larger text">A+</button>
-        </div>
-      </div>
-    </div>
-    <!-- ======== PAGE CONTENT ======== -->
-    <main id="main">
-      <section class="page-head">
-        <div class="container">
-          <h1>About Us</h1>
-          <p class="lead mb-0">Australian naturopathy heritage, brought to Malaysia.</p>
-        </div>
-      </section>
-      <section class="container py-5">
-        <div class="row g-4 align-items-center">
-          <div class="col-lg-6 reveal">
-            <h2>Who is Blackmores?</h2>
-            <p>
-              Blackmores is a leading Australian natural wellbeing company. Founded in 1932, it
-              combines knowledge of nature and science to deliver high-quality, evidence-based
-              health solutions to people everywhere, every day.
-            </p>
-            <p>
-              For over 90 years the company has been guided by the principles of naturopathy and
-              evidence-based medicine, growing from a small naturopathic practice into a household
-              name across Asia-Pacific, including Malaysia.
-            </p>
-            <div class="d-flex flex-wrap gap-2">
-              <span class="badge badge-h fs-6">Founded 1932</span
-              ><span class="badge badge-h fs-6">90+ years of expertise</span
-              ><span class="badge badge-h fs-6">In Malaysia since 1976</span
-              ><span class="badge badge-h fs-6">Certified B Corp</span>
-            </div>
-          </div>
-          <div class="col-lg-6 reveal">
-            <div class="store-img about-img">
-              <span>Add image here</span
-              ><img
-                src="../images/about/intro.jpg"
-                alt="Blackmores introduction image"
-                onload="this.previousElementSibling.hidden=true;this.parentElement.classList.add('loaded')"
-                onerror="this.remove()"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-      <section class="band" id="history">
-        <div class="container">
-          <h2 class="mb-5 text-center">Our history</h2>
-          <ol class="tl">
-            <li class="reveal">
-              <b>1932</b>
-              <p>
-                Founded by naturopath Maurice Blackmore (1906 to 1977), an English immigrant whose
-                ideas on natural health, preventive medicine and the environment were radical for
-                their time.
-              </p>
-            </li>
-            <li class="reveal">
-              <b>1938</b>
-              <p>
-                Maurice opens one of Australia's first health food stores in Brisbane and helps set
-                up the country's first naturopathic colleges and associations.
-              </p>
-            </li>
-            <li class="reveal">
-              <b>1962</b>
-              <p>
-                Blackmores becomes a private company on 1 February 1962, taking over the family
-                business.
-              </p>
-            </li>
-            <li class="reveal">
-              <b>1975</b>
-              <p>
-                Maurice's son Marcus Blackmore takes the reins and builds the company into a world
-                leader in natural health.
-              </p>
-            </li>
-            <li class="reveal">
-              <b>1976</b>
-              <p>
-                Blackmores launches in Singapore and Malaysia, the start of its journey in Asia.
-              </p>
-            </li>
-            <li class="reveal">
-              <b>1985</b>
-              <p>
-                Blackmores lists on the Australian Stock Exchange and starts its first naturopathic
-                advisory service.
-              </p>
-            </li>
-            <li class="reveal">
-              <b>2012</b>
-              <p>
-                Blackmores Institute is established as a centre of excellence for knowledge and
-                research.
-              </p>
-            </li>
-            <li class="reveal">
-              <b>2017</b>
-              <p>
-                Blackmores Institute signs agreements with the Malaysian Pharmaceutical Society,
-                Universiti Kebangsaan Malaysia and Taylor's University to build knowledge in
-                Malaysia.
-              </p>
-            </li>
-            <li class="reveal">
-              <b>2020</b>
-              <p>The Blackmores Group commits to Net Zero carbon emissions by 2030.</p>
-            </li>
-            <li class="reveal">
-              <b>2022</b>
-              <p>The company celebrates its 90th anniversary.</p>
-            </li>
-            <li class="reveal">
-              <b>2025</b>
-              <p>All Blackmores brands become B Corp certified.</p>
-            </li>
-          </ol>
-        </div>
-      </section>
-      <section class="why-band plain" id="principles">
-        <div class="container">
-          <div class="row align-items-center g-4">
-            <div class="col-lg-3"><h2>Our guiding principles</h2></div>
-            <div class="col-lg-9">
-              <div class="row g-4">
-                <div class="col-md-4">
-                  <div class="why-item" style="--d: 0s">
-                    <svg class="why-ico" viewBox="0 0 64 64" aria-hidden="true">
-                      <path
-                        pathLength="1"
-                        d="M4 32c8-12 18-18 28-18s20 6 28 18c-8 12-18 18-28 18S12 44 4 32z"
-                      />
-                      <circle pathLength="1" cx="32" cy="32" r="9" />
-                      <circle pathLength="1" cx="32" cy="32" r="3" />
-                    </svg>
-                    <h3>Vision</h3>
-                    <p>Every person on Earth connected with the healing power of nature.</p>
-                  </div>
-                </div>
-                <div class="col-md-4">
-                  <div class="why-item" style="--d: 0.3s">
-                    <svg class="why-ico" viewBox="0 0 64 64" aria-hidden="true">
-                      <circle pathLength="1" cx="30" cy="34" r="22" />
-                      <circle pathLength="1" cx="30" cy="34" r="13" />
-                      <circle pathLength="1" cx="30" cy="34" r="4" />
-                      <path pathLength="1" d="M30 34L54 10" />
-                      <path pathLength="1" d="M46 8h8v8" />
-                    </svg>
-                    <h3>Mission</h3>
-                    <p>
-                      To bring together knowledge of nature and science to provide quality health
-                      solutions for people and their pets, everywhere and every day.
-                    </p>
-                  </div>
-                </div>
-                <div class="col-md-4">
-                  <div class="why-item" style="--d: 0.6s">
-                    <svg class="why-ico" viewBox="0 0 64 64" aria-hidden="true">
-                      <path
-                        pathLength="1"
-                        d="M32 56S8 42 8 25a12 12 0 0 1 24-3 12 12 0 0 1 24 3c0 17-24 31-24 31z"
-                      />
-                      <path pathLength="1" d="M32 42c-6-6-4-14 6-16 2 8-1 13-6 16z" />
-                    </svg>
-                    <h3>Purpose</h3>
-                    <p>
-                      To give people the choice to make healthy living a natural part of each day.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section class="band" id="values">
-        <div class="container">
-          <h2 class="mb-1">Our core values</h2>
-          <p class="mb-4">
-            Known as PIRLS, these five values shape how Blackmores works and makes decisions.
-          </p>
-          <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-5 g-3">
-            <div class="col reveal">
-              <div class="card-x pirls">
-                <span class="letter" aria-hidden="true">P</span>
-                <h3>Passion for Natural Health</h3>
-                <p class="mb-0">
-                  Belief in a natural, holistic approach to health inspires excellence in everything
-                  we do.
-                </p>
-              </div>
-            </div>
-            <div class="col reveal">
-              <div class="card-x pirls">
-                <span class="letter" aria-hidden="true">I</span>
-                <h3>Integrity</h3>
-                <p class="mb-0">
-                  We are honest and trustworthy, and hold ourselves to the highest standards of
-                  personal, professional and business conduct.
-                </p>
-              </div>
-            </div>
-            <div class="col reveal">
-              <div class="card-x pirls">
-                <span class="letter" aria-hidden="true">R</span>
-                <h3>Respect</h3>
-                <p class="mb-0">
-                  We treat each other with fairness, dignity and compassion, and we embrace
-                  diversity.
-                </p>
-              </div>
-            </div>
-            <div class="col reveal">
-              <div class="card-x pirls">
-                <span class="letter" aria-hidden="true">L</span>
-                <h3>Leadership</h3>
-                <p class="mb-0">
-                  As a company, in teams and as individuals, we use our wisdom, experience and
-                  knowledge to inspire everyone to be their best.
-                </p>
-              </div>
-            </div>
-            <div class="col reveal">
-              <div class="card-x pirls">
-                <span class="letter" aria-hidden="true">S</span>
-                <h3>Social Responsibility</h3>
-                <p class="mb-0">
-                  Our actions show care and compassion for our people, the wider community and the
-                  environment.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-    <!-- FOOTER -->
-    <footer class="foot">
-      <div class="container py-5">
-        <div class="row g-4 align-items-start">
-          <div class="col-lg-5">
-            <div class="foot-cta">
-              <h2>Contact us</h2>
-              <p>
-                Get in touch with the Blackmores Malaysia team for product questions, health advice
-                and feedback.
-              </p>
-              <a class="btn-cta" href="contact.html">Contact us</a>
-            </div>
-          </div>
-          <div class="col-lg-4 col-md-6">
-            <h2 class="h6">Prepared by</h2>
-            <ul class="list-unstyled small mb-0">
-              <li>Muhammad Syahmi Bin Zaidi (2024202226)</li>
-              <li>Muhammad Aqif Bin Juhari (2024435404)</li>
-              <li>Siti Hawa Ramadani (2024276682)</li>
-              <li>Umairah Naqeebah Binti Ismail (2024201234)</li>
-              <li>Huda Syuhada Binti Kaharuddin (2024274732)</li>
-              <li>Nur Insyirah Hanim Binti Khairy (2024416002)</li>
-            </ul>
-          </div>
-          <div class="col-lg-3 col-md-6">
-            <h2 class="h6">Site</h2>
-            <ul class="list-unstyled small mb-0">
-              <li><a href="../index.html">Home</a></li>
-              <li><a href="about.html">About Us</a></li>
-              <li><a href="products.html">Products</a></li>
-              <li><a href="health-hub.html">Health Hub</a></li>
-              <li><a href="health-calculator.html">Health Calculator</a></li>
-              <li><a href="sustainability.html">Sustainability</a></li>
-              <li><a href="faq.html">FAQ &amp; Find Us</a></li>
-              <li><a href="contact.html">Contact Us</a></li>
-            </ul>
-          </div>
-        </div>
-        <hr />
-        <div class="d-flex justify-content-between align-items-end gap-3">
-          <p class="small mb-0">
-            Student project for UiTM IMD318. Not the official Blackmores website. Brand names belong
-            to their owners. Health information is general only: always read the label and speak to
-            a healthcare professional.
-          </p>
-          <a class="to-top" href="#" aria-label="Back to top" title="Back to top"
-            ><svg viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M12 19V5M5 12l7-7 7 7"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              /></svg
-          ></a>
-        </div>
-      </div>
-    </footer>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="../js/main.js"></script>
-  </body>
-</html>
+(() => {
+  const OFFICIAL = "https://www.blackmores.com/en-my/products/";
+  const CATS = {
+    oils: "Nutritional Oils",
+    multi: "Multivitamin & Antioxidants",
+    immune: "Cold, Flu & Immunity",
+    joint: "Arthritis, Joint, Bone & Muscles",
+    heart: "Heart & Circulation",
+    stress: "Stress, Energy & Sleep Support",
+    digest: "Digestive & Gut Health",
+    eye: "Eye Health",
+    skin: "Hair, Skin & Nails",
+    kids: "Kids' Health",
+    men: "Men's Health",
+    women: "Women's Health",
+    preg: "Preconception, Pregnancy & Breastfeeding",
+  };
+  // General, cautious wording per category. Full claims are on the official product page and label.
+  const BEN = {
+    oils: [
+      "heart",
+      "Supports heart, brain and eye health with high-quality omega-3 oils.",
+      ["Supports heart health", "Helps brain function", "Maintains healthy eyes"],
+    ],
+    multi: [
+      "leaf",
+      "Helps top up the nutrients your body needs every day.",
+      [
+        "Supports general health and wellbeing",
+        "Helps fill nutrient gaps in everyday diets",
+        "Easy to add to a daily routine",
+      ],
+    ],
+    immune: [
+      "shield",
+      "Supports your body's natural defences as part of a healthy lifestyle.",
+      [
+        "Supports immune health",
+        "Helps maintain general wellbeing",
+        "Best with a balanced diet, sleep and exercise",
+      ],
+    ],
+    joint: [
+      "leaf",
+      "Supports bone and joint health as part of an active lifestyle.",
+      [
+        "Supports healthy bones and joints",
+        "Supports mobility and movement",
+        "Works best with a balanced diet and regular exercise",
+      ],
+    ],
+    heart: [
+      "heart",
+      "Supports heart and circulatory health as part of a healthy lifestyle.",
+      [
+        "Supports heart health",
+        "Supports healthy circulation",
+        "Best with a heart-healthy diet and exercise",
+      ],
+    ],
+    stress: [
+      "bolt",
+      "Supports energy and the body's response to everyday demands.",
+      [
+        "Supports energy levels",
+        "Supports the body during stressful periods",
+        "Part of a balanced daily routine",
+      ],
+    ],
+    digest: [
+      "leaf",
+      "Supports digestive wellbeing as part of a healthy diet.",
+      [
+        "Supports digestive wellbeing",
+        "Supports liver health as part of a healthy lifestyle",
+        "Best with a balanced diet",
+      ],
+    ],
+    eye: [
+      "eye",
+      "Supports eye health as part of a healthy lifestyle.",
+      [
+        "Supports healthy eyes",
+        "Supports eye wellbeing every day",
+        "Best with a balanced diet and regular eye checks",
+      ],
+    ],
+    skin: [
+      "leaf",
+      "Supports healthy hair, skin and nails from within.",
+      [
+        "Supports skin health",
+        "Supports healthy hair and nails",
+        "Part of a healthy beauty routine",
+      ],
+    ],
+    kids: [
+      "leaf",
+      "Made to support children's everyday health.",
+      ["Supports children's wellbeing", "Easy-to-take chewable format", "Part of a balanced diet"],
+    ],
+    men: [
+      "leaf",
+      "Supports men's health as part of a healthy lifestyle.",
+      [
+        "Supports men's health",
+        "Supports general wellbeing",
+        "Best with a balanced diet and regular check-ups",
+      ],
+    ],
+    women: [
+      "leaf",
+      "Supports women's health as part of a healthy lifestyle.",
+      [
+        "Supports women's wellbeing",
+        "Supports general health",
+        "Best with a balanced diet and regular check-ups",
+      ],
+    ],
+    preg: [
+      "leaf",
+      "Made for the nutritional needs of pregnancy and breast-feeding.",
+      [
+        "Supports the nutrition of mum and baby",
+        "Formulated for pregnancy and breast-feeding",
+        "Speak to your health professional first",
+      ],
+    ],
+  };
+  const ICON = {
+    heart:
+      '<path d="M32 56S8 42 8 25a12 12 0 0 1 24-3 12 12 0 0 1 24 3c0 17-24 31-24 31z"/><path d="M12 32h12l5-9 7 18 5-9h11"/>',
+    shield:
+      '<path d="M32 6l20 8v16c0 14-9 24-20 28C21 54 12 44 12 30V14z"/><path d="M22 32l8 8 14-16"/>',
+    leaf: '<path d="M12 52C8 28 22 12 52 10c2 28-12 42-34 40"/><path d="M12 52C22 38 32 28 44 20"/>',
+    bolt: '<path d="M36 6L14 36h16l-4 22 24-32H34z"/>',
+    eye: '<path d="M4 32c8-12 18-18 28-18s20 6 28 18c-8 12-18 18-28 18S12 44 4 32z"/><circle cx="32" cy="32" r="9"/>',
+    list: '<rect x="12" y="8" width="40" height="48" rx="4"/><path d="M22 22h20M22 32h20M22 42h12"/>',
+  };
+  // [name, slug on blackmores.com/en-my/products/, pack, category]
+  const P = [
+    ["B+C", "b-and-c", "2 sizes available", "stress"],
+    ["Bio C", "bio-c", "3 sizes available", "immune"],
+    ["Bio E 250", "bio-e-250", "60 caps", "multi"],
+    ["Bio E 500", "bio-e-500", "30 caps", "multi"],
+    ["Buffered C Sustained Release", "buffered-c", "3 sizes available", "immune"],
+    ["Calcium + D3", "calcium-and-d3", "3 sizes available", "joint"],
+    ["Celery 7000", "celery-7000", "2 sizes available", "joint"],
+    ["CoQ10 150 mg", "coq10-150-mg", "30 caps", "heart"],
+    ["CoQ10 50 mg", "coq10-50-mg", "2 sizes available", "heart"],
+    ["Daily Protect Chewable", "daily-protect-chewable", "2 sizes available", "immune"],
+    ["Echinacea Forte 3000", "echinacea-forte-3000", "120 tabs", "immune"],
+    ["Evening Primrose Oil 1000 mg", "evening-primrose-oil-1000-mg", "2 sizes available", "women"],
+    [
+      "Evening Primrose Oil and Fish Oil",
+      "evening-primrose-oil-and-fish-oil",
+      "2 sizes available",
+      "women",
+    ],
+    ["Executive B", "executive-b", "3 sizes available", "stress"],
+    ["Garlic Oil", "garlic-oil", "180 caps", "heart"],
+    ["Glow Glutathione Plus", "glow-glutathione-plus", "30 caps", "skin"],
+    ["Glucosamine 1500", "glucosamine-1500", "30 tabs", "joint"],
+    ["Grape Seed Forte", "grape-seed-forte", "30 tabs", "multi"],
+    ["Horseradish + Garlic", "horseradish-and-garlic", "60 tabs", "immune"],
+    [
+      "Koalakids Multivitamin and Mineral",
+      "koalakids-multivitamin-and-mineral",
+      "60 chewable tablets",
+      "kids",
+    ],
+    ["Lecithin 1200 mg", "lecithin-1200", "100 caps", "heart"],
+    ["Milk Thistle", "milk-thistle", "60 tabs", "digest"],
+    ["Multi B", "multi-b", "2 sizes available", "stress"],
+    ["Multivitamin + Mineral", "multivitamin-and-mineral", "3 sizes available", "multi"],
+    [
+      "Multivitamins + Habbatus Sauda Plus",
+      "multivitamins-habbatus-sauda-plus",
+      "30 capsules",
+      "multi",
+    ],
+    ["Omega-3 Complex", "omega-3-complex", "2 sizes available", "oils"],
+    [
+      "Omega-3 Triple Strength Fish Oil 1500 mg",
+      "omega-3-triple-strength-fish-oil-1500-mg",
+      "2 sizes available",
+      "oils",
+    ],
+    ["Optiblu", "optiblu", "60 tabs", "eye"],
+    ["Plant-Based Omega-3 ALA+DHA & EPA", "plant-based-omega-3", "30 caps", "oils"],
+    [
+      "Pregnancy and Breast-Feeding Gold",
+      "pregnancy-and-breast-feeding-gold",
+      "2 sizes available",
+      "preg",
+    ],
+    ["Proseren", "proseren", "60 caps", "men"],
+    ["Vitamin C 500 mg", "vitamin-c-500", "2 sizes available", "immune"],
+    ["Vitamin D3 1000 IU", "vitamin-d3-1000-iu", "2 sizes available", "joint"],
+  ];
+  const $ = (x) => document.getElementById(x);
+  const u = new URLSearchParams(location.search);
+  const svg = (inner) => `<svg viewBox="0 0 64 64" aria-hidden="true">${inner}</svg>`;
+  const check =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  $("cat").innerHTML += Object.entries(CATS)
+    .map(([k, v]) => `<option value="${k}">${v}</option>`)
+    .join("");
+  $("q").value = u.get("q") || "";
+
+  function draw() {
+    const q = $("q").value.toLowerCase();
+    const c = $("cat").value;
+    const r = P.map((p, i) => [...p, i]).filter(
+      (p) => p[0].toLowerCase().includes(q) && (!c || p[3] === c),
+    );
+    $("count").textContent = r.length + " of " + P.length + " halal certified products";
+    $("grid").innerHTML = r.length
+      ? r
+          .map(
+            (p) => `
+      <div class="col-sm-6 col-lg-4">
+        <article class="card-x pcard">
+          <div class="store-img p-thumb"><span>Add image</span><img src="../images/products${p[4] + 1}.jpg" alt="${p[0]}" loading="lazy" onload="this.previousElementSibling.hidden=true;this.parentElement.classList.add('loaded')" onerror="this.remove()"></div>
+          <span class="badge badge-h align-self-start">Halal certified</span>
+          <h2 class="h5 mt-2">${p[0]}</h2>
+          <p class="small mb-1">${CATS[p[3]]}</p>
+          <p class="small text-muted">${p[2]}</p>
+          <button class="btn btn-sm btn-teal align-self-start mt-auto" onclick="show(${p[4]})">View details</button>
+        </article>
+      </div>`,
+          )
+          .join("")
+      : "<p>No products match. Clear a filter and try again.</p>";
+  }
+
+  function show(i) {
+    const [name, slug, pack, cat] = P[i];
+    const [, intro, bullets] = BEN[cat];
+    const url = OFFICIAL + slug;
+    $("pmT").textContent = name;
+    $("pmName").textContent = name;
+    $("pmDesc").textContent =
+      "Supports your " + CATS[cat].toLowerCase() + " needs as part of a healthy lifestyle.";
+    const img = $("pmImg"),
+      ph = $("pmPh");
+    ph.hidden = false;
+    img.hidden = true;
+    img.onload = () => {
+      ph.hidden = true;
+      img.hidden = false;
+    };
+    img.onerror = () => {
+      ph.hidden = false;
+      img.hidden = true;
+    };
+    img.alt = name;
+    img.src = "../images/products" + (i + 1) + ".jpg";
+    const pane = (icon, title, body) =>
+      `<div class="pm-pane"><span class="pm-ico">${svg(ICON[icon])}</span><div><h4>${title}</h4>${body}</div></div>`;
+    $("t1").innerHTML = pane(
+      "heart",
+      "Benefits",
+      `<p>${intro}</p><ul class="pm-checks">${bullets.map((b) => `<li>${check}${b}</li>`).join("")}</ul>`,
+    );
+    $("t2").innerHTML = pane(
+      "leaf",
+      "Ingredients",
+      `<p>Pack: ${pack}. Halal certified.</p><p>See the full ingredient list on the pack label and on the <a href="${url}" target="_blank" rel="noopener">official product page</a>.</p>`,
+    );
+    $("t3").innerHTML = pane(
+      "list",
+      "Directions",
+      `<p>Always read the label and follow the directions for use. If symptoms persist, talk to your healthcare professional.</p><p>Full directions and warnings: <a href="${url}" target="_blank" rel="noopener">official product page</a>.</p>`,
+    );
+    bootstrap.Tab.getOrCreateInstance(document.querySelector('[data-bs-target="#t1"]')).show();
+    bootstrap.Modal.getOrCreateInstance($("pm")).show();
+  }
+  window.show = show;
+
+  ["q", "cat"].forEach((i) => $(i).addEventListener("input", draw));
+  draw();
+})();
