@@ -846,17 +846,15 @@ html {
 }
 
 /* ---- Sustainability: hero with big number, score counters ---- */
-.sus-hero {
-  padding: 4rem 0;
-}
 .big-num {
-  margin: 1.5rem 0 1rem;
+  margin: 0 0 1rem;
   font-family: Outfit, sans-serif;
-  font-size: clamp(3.5rem, 12vw, 8rem);
+  font-size: clamp(3rem, 8vw, 5.5rem);
   font-weight: 700;
   line-height: 1;
 }
 .big-num span {
+  display: block;
   color: var(--teal);
 }
 [data-bs-theme="dark"] .big-num span {
@@ -881,23 +879,4 @@ html {
 }
 .num-xl.muted {
   color: #6f8a88;
-}
-
-/* ---- Sustainability: tagline row under the hero ---- */
-.sus-tagline {
-  padding: 2.25rem 0;
-  background: var(--teal);
-  color: #fff;
-  text-align: center;
-}
-.sus-tagline p {
-  margin: 0;
-  font-family: Outfit, sans-serif;
-  font-size: clamp(1.4rem, 3.5vw, 2.3rem);
-  font-weight: 700;
-  line-height: 1.25;
-}
-[data-bs-theme="dark"] .sus-tagline {
-  background: var(--lt);
-  color: #04201f;
 }
