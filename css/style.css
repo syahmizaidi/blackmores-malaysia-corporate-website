@@ -844,3 +844,41 @@ html {
 [data-bs-theme="dark"] .pirls .letter {
   color: var(--lt);
 }
+
+/* ---- Sustainability: hero with big number, score counters ---- */
+.sus-hero {
+  padding: 4rem 0;
+}
+.big-num {
+  margin: 1.5rem 0 1rem;
+  font-family: Outfit, sans-serif;
+  font-size: clamp(3.5rem, 12vw, 8rem);
+  font-weight: 700;
+  line-height: 1;
+}
+.big-num span {
+  color: var(--teal);
+}
+[data-bs-theme="dark"] .big-num span {
+  color: var(--lt);
+}
+.sus-note {
+  max-width: 640px;
+}
+.sus-track {
+  max-width: 640px;
+}
+.num-xl {
+  display: block;
+  font-family: Outfit, sans-serif;
+  font-size: clamp(3rem, 8vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--teal);
+}
+[data-bs-theme="dark"] .num-xl {
+  color: var(--lt);
+}
+.num-xl.muted {
+  color: #6f8a88;
+}
