@@ -882,3 +882,22 @@ html {
 .num-xl.muted {
   color: #6f8a88;
 }
+
+/* ---- Sustainability: tagline row under the hero ---- */
+.sus-tagline {
+  padding: 2.25rem 0;
+  background: var(--teal);
+  color: #fff;
+  text-align: center;
+}
+.sus-tagline p {
+  margin: 0;
+  font-family: Outfit, sans-serif;
+  font-size: clamp(1.4rem, 3.5vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+[data-bs-theme="dark"] .sus-tagline {
+  background: var(--lt);
+  color: #04201f;
+}
