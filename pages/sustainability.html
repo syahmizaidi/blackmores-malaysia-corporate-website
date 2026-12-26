@@ -2,7 +2,7 @@
 <!--
   Project : IMD318 Group Project, UiTM (student project, not the official Blackmores website)
   File    : pages/sustainability.html
-  Purpose : Sustainability: Net Zero journey, commitments and B Corp score
+  Purpose : Sustainability: Net Zero hero, animated commitments and B Corp score counters
 -->
 <html lang="en">
   <head>
@@ -98,79 +98,90 @@
     </div>
     <!-- ======== PAGE CONTENT ======== -->
     <main id="main">
-      <section class="page-head">
+      <section class="page-head sus-hero">
         <div class="container">
           <h1>Sustainability</h1>
           <p class="lead mb-0">Healthy people and a healthy planet go together.</p>
-        </div>
-      </section>
-      <section class="container py-5">
-        <div class="row g-4">
-          <div class="col-lg-6 reveal">
-            <h2>The road to Net Zero by 2030</h2>
-            <p>
-              Blackmores committed in 2020 to reach Net Zero Emissions by 2030, and the company says
-              it has a pathway to get there. It is also developing a Nature Positive strategy that
-              looks after the ecosystems its products depend on.
+          <div class="big-num">Net Zero <span>2030</span></div>
+          <p class="mb-3 sus-note">
+            Blackmores committed in 2020 to reach Net Zero emissions by 2030, and is also developing
+            a Nature Positive strategy that looks after the ecosystems its products depend on.
+          </p>
+          <div class="sus-track">
+            <div class="track" role="img" aria-label="Progress of time between 2020 and 2030">
+              <div class="fill" id="jFill"></div>
+              <div class="mark" id="jMark"></div>
+            </div>
+            <div class="d-flex justify-content-between small mt-2">
+              <span>2020 commitment</span><span>2030 target</span>
+            </div>
+            <p class="small mt-3 mb-0" id="jTxt"></p>
+            <p class="small mb-0 opacity-75">
+              This bar shows elapsed time only, not the emissions reduced so far.
             </p>
           </div>
-          <div class="col-lg-6 reveal">
-            <div class="card-x">
-              <h3 class="h5">Time elapsed towards the 2030 target</h3>
-              <div
-                class="track mt-4"
-                role="img"
-                aria-label="Progress of time between 2020 and 2030"
-              >
-                <div class="fill" id="jFill"></div>
-                <div class="mark" id="jMark"></div>
-              </div>
-              <div class="d-flex justify-content-between small mt-2">
-                <span>2020 commitment</span><span>2030 target</span>
-              </div>
-              <p class="small mt-3 mb-0" id="jTxt"></p>
-              <p class="small text-muted mb-0">
-                This bar shows elapsed time only, not the emissions reduced so far.
-              </p>
-            </div>
-          </div>
         </div>
       </section>
-      <section class="band">
+      <section class="why-band" id="commitments">
         <div class="container">
-          <h2 class="mb-4">Our commitments</h2>
-          <div class="row g-3">
-            <div class="col-md-4 reveal">
-              <div class="card-x">
-                <h3>Healthy people</h3>
-                <p>
-                  Evidence-based wellbeing, a fair and inclusive workplace, and health education
-                  that helps people make informed choices.
-                </p>
-              </div>
-            </div>
-            <div class="col-md-4 reveal">
-              <div class="card-x">
-                <h3>Healthy planet</h3>
-                <p>
-                  Climate action towards Net Zero by 2030 and a resilient supply chain, including
-                  careful sourcing of ingredients such as fish oil.
-                </p>
-              </div>
-            </div>
-            <div class="col-md-4 reveal">
-              <div class="card-x">
-                <h3>Responsible business</h3>
-                <p>
-                  Transparent monitoring and reporting of progress, guided by the United Nations
-                  Sustainable Development Goals.
-                </p>
+          <div class="row align-items-center g-4">
+            <div class="col-lg-3"><h2>Our commitments</h2></div>
+            <div class="col-lg-9">
+              <div class="row g-4">
+                <div class="col-md-4">
+                  <div class="why-item" style="--d: 0s">
+                    <svg class="why-ico" viewBox="0 0 64 64" aria-hidden="true">
+                      <circle pathLength="1" cx="24" cy="22" r="8" />
+                      <path pathLength="1" d="M8 52c0-10 7-17 16-17s16 7 16 17" />
+                      <circle pathLength="1" cx="46" cy="26" r="6" />
+                      <path pathLength="1" d="M42 36c8 0 14 5 14 14" />
+                    </svg>
+                    <h3>Healthy people</h3>
+                    <p>
+                      Evidence-based wellbeing, a fair and inclusive workplace, and health education
+                      that helps people make informed choices.
+                    </p>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="why-item" style="--d: 0.3s">
+                    <svg class="why-ico" viewBox="0 0 64 64" aria-hidden="true">
+                      <circle pathLength="1" cx="30" cy="32" r="22" />
+                      <ellipse pathLength="1" cx="30" cy="32" rx="9" ry="22" />
+                      <path pathLength="1" d="M8 32h44" />
+                      <path pathLength="1" d="M12 20h36M12 44h36" />
+                      <path pathLength="1" d="M44 54c-4-10 2-18 14-18 0 12-6 18-14 18z" />
+                      <path pathLength="1" d="M44 54l8-10" />
+                    </svg>
+                    <h3>Healthy planet</h3>
+                    <p>
+                      Climate action towards Net Zero by 2030 and a resilient supply chain,
+                      including careful sourcing of ingredients such as fish oil.
+                    </p>
+                  </div>
+                </div>
+                <div class="col-md-4">
+                  <div class="why-item" style="--d: 0.6s">
+                    <svg class="why-ico" viewBox="0 0 64 64" aria-hidden="true">
+                      <path
+                        pathLength="1"
+                        d="M32 6l20 8v16c0 14-9 24-20 28C21 54 12 44 12 30V14z"
+                      />
+                      <path pathLength="1" d="M22 32l8 8 14-16" />
+                    </svg>
+                    <h3>Responsible business</h3>
+                    <p>
+                      Transparent monitoring and reporting of progress, guided by the United Nations
+                      Sustainable Development Goals.
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
-      <section class="container py-5">
+      <section class="container py-5" id="bcorp">
         <div class="row g-4 align-items-center">
           <div class="col-lg-5 reveal">
             <h2>A certified B Corp</h2>
@@ -179,17 +190,37 @@
               environmental performance, transparency and accountability. Blackmores obtained
               certification for all of its brands in February 2025.
             </p>
+            <a
+              class="btn btn-teal"
+              href="https://www.blackmores.com.au/about-us/b-corp"
+              target="_blank"
+              rel="noopener"
+              >Learn more about B Corp</a
+            >
           </div>
           <div class="col-lg-7 reveal">
-            <div class="card-x">
-              <h3 class="h5">B Impact assessment score</h3>
-              <p class="mb-1 mt-3">Blackmores <strong>81.0</strong></p>
-              <div class="track"><div class="fill" data-w="81"></div></div>
-              <p class="mb-1 mt-3">Median for ordinary businesses <strong>50.9</strong></p>
-              <div class="track"><div class="fill fill-alt" data-w="50.9"></div></div>
-              <p class="small text-muted mt-3 mb-0">
-                Bars are drawn on a 0 to 100 scale for comparison.
-              </p>
+            <div class="row g-3 text-center">
+              <div class="col-sm-6">
+                <div class="card-x">
+                  <span class="num-xl"
+                    ><span class="count-up" data-to="81.0" data-dec="1">81.0</span></span
+                  >
+                  <p class="mb-0 mt-2">Blackmores overall B Impact score</p>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="card-x">
+                  <span class="num-xl muted"
+                    ><span class="count-up" data-to="50.9" data-dec="1">50.9</span></span
+                  >
+                  <p class="mb-0 mt-2">Median score for ordinary businesses</p>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="card-x">
+                  <p class="mb-0"><strong>30.1 points</strong> above the median</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
