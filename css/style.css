@@ -1,1021 +1,619 @@
-/*
- Project : IMD318 Group Project, UiTM (student project, not the official Blackmores website)
- File    : css/style.css
- Purpose : Custom styling on top of Bootstrap 5.3 (layout inspired by unilever.com.my, colours from the Blackmores logo)
-*/
+<!doctype html>
+<!--
+  Project : IMD318 Group Project, UiTM (student project, not the official Blackmores website)
+  File    : pages/faq.html
+  Purpose : FAQ and Find Us: searchable questions and 9 retailer boxes
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Student project (UiTM IMD318): Blackmores Malaysia corporate website. Frequently asked questions."
+    />
+    <title>FAQ &amp; Find Us | Blackmores Malaysia (Student Project)</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Nunito+Sans:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="../css/style.css" rel="stylesheet" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <a class="visually-hidden-focusable" href="#main">Skip to content</a>
 
-/* ---- Design tokens and dark theme ---- */
-:root {
-  --ink: #101314;
-  --teal: #00857f;
-  --lt: #3fc1bb;
-  --bg: #fff;
-  --soft: #eef6f5;
-  --tx: #16201f;
-  --line: #cfe0de;
-  --hero-bg: radial-gradient(circle at 80% 20%, #bfe6e2, transparent 55%),
-    linear-gradient(135deg, #ffffff, #e3f2f0);
-  --head-bg: linear-gradient(135deg, #ffffff, #e3f2f0);
-  --hero-tx: #101314;
-  --hero-inv: #ffffff;
-}
-[data-bs-theme="dark"] {
-  --bg: #0b1213;
-  --soft: #142022;
-  --tx: #e8f1f0;
-  --line: #2a3d40;
-  --hero-bg: radial-gradient(circle at 80% 20%, #0b6d68, transparent 55%),
-    linear-gradient(135deg, #101314, #0b3d3f);
-  --head-bg: linear-gradient(135deg, #101314, #0b3d3f);
-  --hero-tx: #ffffff;
-  --hero-inv: #101314;
-}
-/* ---- Typography ---- */
-body {
-  font-family: "Nunito Sans", sans-serif;
-  background: var(--bg);
-  color: var(--tx);
-  line-height: 1.65;
-}
-h1,
-h2,
-h3,
-h4,
-.brand,
-.menu-link {
-  font-family: "Outfit", sans-serif;
-}
-main a:not(.btn):not(.tile) {
-  color: var(--teal);
-}
-[data-bs-theme="dark"] main a:not(.btn):not(.tile) {
-  color: var(--lt);
-}
-:focus-visible {
-  outline: 3px solid var(--lt);
-  outline-offset: 2px;
-}
-/* ---- Header, top strip and full-screen menu ---- */
-.strip {
-  background: var(--soft);
-  font-size: 0.85rem;
-  padding: 0.35rem 0;
-  border-bottom: 1px solid var(--line);
-}
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 1030;
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
-}
-.brand {
-  font-size: 1.7rem;
-  font-weight: 700;
-  color: var(--tx);
-  text-decoration: none;
-  letter-spacing: 0.02em;
-}
-.menu-btn {
-  border: 2px solid var(--tx);
-  background: none;
-  color: var(--tx);
-  border-radius: 2rem;
-  padding: 0.35rem 1.3rem;
-  font-weight: 700;
-}
-.menu-btn:hover {
-  background: var(--tx);
-  color: var(--bg);
-}
-#menu {
-  background: var(--ink);
-  color: #fff;
-}
-.menu-link {
-  display: block;
-  font-size: clamp(2rem, 6vw, 3.6rem);
-  font-weight: 700;
-  color: #fff;
-  text-decoration: none;
-  padding: 0.15rem 0;
-}
-[data-bs-theme="dark"] a.menu-link,
-a.menu-link {
-  color: #fff;
-}
-a.menu-link:hover,
-a.menu-link.active {
-  color: #fff;
-  text-decoration: underline;
-  text-decoration-color: var(--lt);
-  text-decoration-thickness: 4px;
-  text-underline-offset: 0.2em;
-}
-.menu-tools span {
-  margin-right: 0.5rem;
-}
-/* ---- Buttons ---- */
-.btn-teal {
-  background: var(--lt);
-  color: #04201f;
-  font-weight: 700;
-  border: 0;
-  border-radius: 2rem;
-  padding: 0.6rem 1.5rem;
-}
-.btn-teal:hover {
-  background: #5fd3cd;
-  color: #04201f;
-}
-.btn-line {
-  border: 2px solid #fff;
-  color: #fff;
-  border-radius: 2rem;
-  font-weight: 700;
-}
-.btn-line:hover {
-  background: #fff;
-  color: var(--ink);
-}
-/* Active theme button (lit green) */
-.btn-line.on,
-.btn-line.on:hover {
-  background: var(--lt);
-  border-color: var(--lt);
-  color: #04201f;
-}
-.hero .btn-line {
-  border-color: var(--hero-tx);
-  color: var(--hero-tx);
-}
-.hero .btn-line:hover {
-  background: var(--hero-tx);
-  color: var(--hero-inv);
-}
-/* ---- Hero and page headers ---- */
-.hero {
-  min-height: 78vh;
-  display: flex;
-  align-items: center;
-  color: var(--hero-tx);
-  background: var(--hero-bg);
-}
-.hero h1 {
-  font-size: clamp(2.4rem, 7vw, 5rem);
-  font-weight: 700;
-  line-height: 1.05;
-}
-.page-head {
-  background: var(--head-bg);
-  color: var(--hero-tx);
-  padding: 3.5rem 0;
-}
-.page-head h1 {
-  font-size: clamp(2rem, 5vw, 3.4rem);
-}
-.band {
-  background: var(--soft);
-  padding: 3.5rem 0;
-}
-/* ---- Tiles (Unilever-style image panels) ---- */
-.tile {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  min-height: 320px;
-  padding: 1.5rem;
-  border-radius: 1rem;
-  overflow: hidden;
-  color: #fff;
-  text-decoration: none;
-}
-a.tile,
-a.tile:hover {
-  color: #fff;
-}
-.tile::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--g);
-  transition: transform 0.5s;
-}
-.tile:hover::before {
-  transform: scale(1.1);
-}
-.tile > * {
-  position: relative;
-}
-.tile h2 {
-  font-size: 1.9rem;
-}
-/* ---- Cards, stats, chips and BMI bar ---- */
-.card-x {
-  background: var(--soft);
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  padding: 1.25rem;
-  height: 100%;
-}
-.card-x h3 {
-  font-size: 1.1rem;
-}
-.badge-h {
-  background: var(--teal);
-  color: #fff;
-}
-.stat b {
-  font-family: Outfit;
-  font-size: 3.6rem;
-  color: var(--teal);
-}
-[data-bs-theme="dark"] .stat b {
-  color: var(--lt);
-}
-.chip {
-  border: 2px solid var(--tx);
-  background: none;
-  color: var(--tx);
-  border-radius: 2rem;
-  padding: 0.25rem 1rem;
-  margin: 0 0.4rem 0.4rem 0;
-  font-weight: 700;
-}
-.chip.on {
-  background: var(--tx);
-  color: var(--bg);
-}
-.bmi-wrap {
-  position: relative;
-  margin: 1.5rem 0 0.5rem;
-}
-.bmi-bar {
-  display: flex;
-  height: 14px;
-  border-radius: 7px;
-  overflow: hidden;
-}
-.bmi-bar span {
-  display: block;
-}
-.bmi-mark {
-  position: absolute;
-  top: -7px;
-  width: 4px;
-  height: 28px;
-  background: var(--tx);
-  border-radius: 2px;
-  transition: left 0.6s;
-}
-.res b {
-  font-family: Outfit;
-  font-size: 2.2rem;
-  color: var(--teal);
-}
-[data-bs-theme="dark"] .res b {
-  color: var(--lt);
-}
-/* ---- Footer ---- */
-.foot {
-  background: var(--ink);
-  color: #d9e6e1;
-}
-.foot a {
-  color: var(--lt);
-}
-.foot hr {
-  border-color: #2f4144;
-}
-/* ---- Animation (scroll reveal) ---- */
-.js .reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition:
-    opacity 0.6s,
-    transform 0.6s;
-}
-.js .reveal.show {
-  opacity: 1;
-  transform: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
-    animation: none !important;
-  }
-  .js .reveal {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* ---- Hero banner image (transparent PNG, 1920 x 800, layered over the gradient) ---- */
-.hero {
-  position: relative;
-  overflow: hidden;
-}
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: url("../images/hero.png") right bottom / contain no-repeat;
-  pointer-events: none;
-}
-.hero .container {
-  position: relative;
-  z-index: 1;
-}
-@media (max-width: 991px) {
-  .hero::after {
-    display: none; /* phones: gradient, title and buttons only */
-  }
-}
-
-/* ---- Hero title: "night drive" neon animation (loops) ---- */
-.hero h1 {
-  color: var(--hero-tx);
-  text-shadow:
-    0 0 6px rgba(63, 193, 187, 0.9),
-    0 0 20px rgba(63, 193, 187, 0.6),
-    0 0 46px rgba(63, 193, 187, 0.4);
-  animation:
-    drive-in 1.2s ease-out both,
-    neon 3.5s ease-in-out 1.2s infinite;
-}
-[data-bs-theme="light"] .hero h1 {
-  text-shadow:
-    0 0 8px rgba(0, 133, 127, 0.35),
-    0 0 24px rgba(0, 133, 127, 0.25);
-}
-/* headlight streak that keeps sweeping under the title */
-.hero h1::after {
-  content: "";
-  display: block;
-  height: 4px;
-  margin-top: 1rem;
-  border-radius: 2px;
-  background: linear-gradient(90deg, transparent, var(--lt), transparent) -50% 0 / 30% 100% no-repeat;
-  animation: streak 2.6s linear infinite;
-}
-@keyframes drive-in {
-  from {
-    opacity: 0;
-    transform: translateX(-90px);
-    filter: blur(8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-    filter: blur(0);
-  }
-}
-@keyframes neon {
-  0%,
-  100% {
-    text-shadow:
-      0 0 6px rgba(63, 193, 187, 0.9),
-      0 0 20px rgba(63, 193, 187, 0.6),
-      0 0 46px rgba(63, 193, 187, 0.4);
-  }
-  50% {
-    text-shadow:
-      0 0 3px rgba(63, 193, 187, 0.6),
-      0 0 10px rgba(63, 193, 187, 0.35),
-      0 0 24px rgba(63, 193, 187, 0.2);
-  }
-}
-@keyframes streak {
-  to {
-    background-position: 150% 0;
-  }
-}
-.caret {
-  display: inline-block;
-  width: 3px;
-  height: 1em;
-  margin-left: 3px;
-  vertical-align: -0.15em;
-  background: var(--lt);
-  animation: blink 1s steps(1) infinite;
-}
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
-
-/* ---- Why choose Blackmores (icon row, animation loops every 10 seconds) ---- */
-.why-band {
-  background: var(--soft);
-  padding: 3.5rem 0;
-}
-.why-band h2 {
-  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
-  font-weight: 700;
-  line-height: 1.15;
-}
-.why-item {
-  text-align: center;
-  animation: why-loop 10s ease-in-out var(--d) infinite;
-}
-.why-item p {
-  margin: 0;
-  padding: 0 0.5rem;
-}
-.why-ico {
-  width: 84px;
-  height: 84px;
-  margin: 0 auto 1.25rem;
-  display: block;
-  fill: none;
-  stroke: var(--teal);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-[data-bs-theme="dark"] .why-ico {
-  stroke: var(--lt);
-}
-.why-ico * {
-  animation: why-draw 10s ease-in-out var(--d) infinite;
-}
-@keyframes why-loop {
-  0% {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  6%,
-  90% {
-    opacity: 1;
-    transform: none;
-  }
-  98%,
-  100% {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-}
-@keyframes why-draw {
-  0% {
-    stroke-dasharray: 1 1;
-    stroke-dashoffset: 1;
-  }
-  22%,
-  90% {
-    stroke-dasharray: 1 1;
-    stroke-dashoffset: 0;
-  }
-  100% {
-    stroke-dasharray: 1 1;
-    stroke-dashoffset: 1;
-  }
-}
-
-/* ---- Header: Back button, official-site link in the menu ---- */
-.back-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  border: 2px solid var(--tx);
-  border-radius: 2rem;
-  padding: 0.35rem 1.1rem;
-  color: var(--tx);
-  font-weight: 700;
-  text-decoration: none;
-}
-.back-btn:hover {
-  background: var(--tx);
-  color: var(--bg);
-}
-a.menu-ext {
-  display: inline-block;
-  margin-top: 1.25rem;
-  color: #fff;
-  font-weight: 700;
-  text-decoration: none;
-  border-bottom: 2px solid var(--lt);
-}
-a.menu-ext:hover {
-  color: var(--lt);
-}
-.menu-link {
-  font-size: clamp(1.7rem, 4.6vw, 2.9rem);
-}
-
-/* ---- Social media icons (home) ---- */
-.soc-row {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-.soc {
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  border: 2px solid var(--tx);
-  border-radius: 50%;
-  color: var(--tx);
-  transition:
-    background 0.2s,
-    color 0.2s;
-}
-.soc:hover {
-  background: var(--lt);
-  border-color: var(--lt);
-  color: #04201f;
-}
-.soc svg {
-  width: 26px;
-  height: 26px;
-}
-
-/* ---- Contact cards, sustainability bars, FAQ ---- */
-.c-ico {
-  width: 40px;
-  height: 40px;
-  margin-bottom: 0.75rem;
-  fill: none;
-  stroke: var(--teal);
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-[data-bs-theme="dark"] .c-ico {
-  stroke: var(--lt);
-}
-.track {
-  position: relative;
-  height: 14px;
-  border-radius: 7px;
-  background: var(--line);
-}
-.fill {
-  width: 0;
-  height: 100%;
-  border-radius: 7px;
-  background: var(--teal);
-  transition: width 1.2s ease;
-}
-.fill-alt {
-  background: #8aa5a3;
-}
-.mark {
-  position: absolute;
-  top: -8px;
-  left: 0;
-  width: 4px;
-  height: 30px;
-  border-radius: 2px;
-  background: var(--tx);
-  transition: left 1.2s ease;
-}
-[hidden] {
-  display: none !important;
-}
-
-/* ---- Footer icons and back-to-top arrow ---- */
-.foot-icons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-bottom: 1rem;
-}
-.foot .soc {
-  width: 40px;
-  height: 40px;
-  border-color: #47595c;
-  color: #d9e6e1;
-}
-.foot .soc svg {
-  width: 20px;
-  height: 20px;
-}
-.foot .soc:hover {
-  background: var(--lt);
-  border-color: var(--lt);
-  color: #04201f;
-}
-.foot .to-top {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--lt);
-  color: #04201f;
-}
-.foot .to-top:hover {
-  background: #5fd3cd;
-}
-.to-top svg {
-  width: 22px;
-  height: 22px;
-}
-html {
-  scroll-behavior: smooth;
-}
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
-
-/* ---- Header clock ---- */
-.clock {
-  font-size: 0.95rem;
-  font-weight: 700;
-  white-space: nowrap;
-  text-align: center;
-}
-.clock .clk-time {
-  color: var(--teal);
-  font-variant-numeric: tabular-nums;
-}
-[data-bs-theme="dark"] .clock .clk-time {
-  color: var(--lt);
-}
-@media (max-width: 767px) {
-  .clock .clk-date {
-    display: none;
-  }
-}
-
-/* ---- Home tiles follow the theme ---- */
-[data-bs-theme="light"] .tile::before {
-  background: var(--gl);
-}
-[data-bs-theme="light"] a.tile,
-[data-bs-theme="light"] a.tile:hover {
-  color: var(--ink);
-}
-
-/* ---- Footer: contact block (like the Unilever banner), name list, site links ---- */
-.foot-cta {
-  padding: 2rem;
-  border-radius: 1rem;
-  color: #fff;
-  background: linear-gradient(135deg, #0b6d68, #0b3d3f);
-}
-.foot-cta h2 {
-  margin-bottom: 0.75rem;
-  font-size: clamp(2rem, 4vw, 2.8rem);
-  font-weight: 700;
-}
-.foot-cta p {
-  margin-bottom: 1.5rem;
-  font-size: 1.1rem;
-}
-.foot .btn-cta {
-  display: inline-block;
-  padding: 0.7rem 1.8rem;
-  border-radius: 2rem;
-  background: #fff;
-  color: #0b6d68;
-  font-weight: 700;
-  text-decoration: none;
-}
-.foot .btn-cta:hover {
-  background: var(--lt);
-  color: #04201f;
-}
-.foot ul li {
-  margin-bottom: 0.35rem;
-}
-
-/* ---- Find Us: 9 retailer boxes ---- */
-.store {
-  display: block;
-  height: 100%;
-  padding: 1rem;
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  background: var(--soft);
-  text-decoration: none;
-  transition: transform 0.2s;
-}
-.store:hover {
-  transform: translateY(-4px);
-}
-.store-img {
-  position: relative;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 3 / 2;
-  margin-bottom: 0.75rem;
-  overflow: hidden;
-  border: 2px dashed var(--line);
-  border-radius: 0.75rem;
-  background: var(--bg);
-}
-.store-img span {
-  font-size: 0.8rem;
-  color: var(--tx);
-  opacity: 0.6;
-}
-.store-img img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  padding: 0.75rem;
-  object-fit: contain;
-  background: var(--bg);
-}
-.store h3 {
-  margin: 0;
-  font-size: 1.15rem;
-  color: var(--tx);
-}
-.store small {
-  color: var(--teal);
-  font-weight: 700;
-}
-[data-bs-theme="dark"] .store small {
-  color: var(--lt);
-}
-
-/* ---- About Us: intro image, timeline, guiding principles, core values ---- */
-.about-img {
-  aspect-ratio: 4 / 3;
-  margin-bottom: 0;
-}
-.about-img img {
-  padding: 0;
-  object-fit: cover;
-}
-.store-img.loaded {
-  border-color: transparent;
-}
-/* timeline: alternates left and right, one column on phones */
-.tl {
-  position: relative;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.tl::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 3px;
-  background: var(--line);
-  transform: translateX(-50%);
-}
-.tl li {
-  position: relative;
-  width: 50%;
-  padding: 0 2.5rem 2rem 0;
-  text-align: right;
-}
-.tl li:nth-child(even) {
-  margin-left: 50%;
-  padding: 0 0 2rem 2.5rem;
-  text-align: left;
-}
-.tl li::before {
-  content: "";
-  position: absolute;
-  top: 0.45rem;
-  right: -8px;
-  width: 15px;
-  height: 15px;
-  border: 3px solid var(--soft);
-  border-radius: 50%;
-  background: var(--teal);
-}
-.tl li:nth-child(even)::before {
-  right: auto;
-  left: -8px;
-}
-[data-bs-theme="dark"] .tl li::before {
-  background: var(--lt);
-}
-.tl b {
-  font-family: Outfit, sans-serif;
-  font-size: 1.5rem;
-  color: var(--teal);
-}
-[data-bs-theme="dark"] .tl b {
-  color: var(--lt);
-}
-.tl p {
-  margin: 0;
-}
-@media (max-width: 767px) {
-  .tl::before {
-    left: 7px;
-  }
-  .tl li,
-  .tl li:nth-child(even) {
-    width: 100%;
-    margin-left: 0;
-    padding: 0 0 1.75rem 2.25rem;
-    text-align: left;
-  }
-  .tl li::before,
-  .tl li:nth-child(even)::before {
-    right: auto;
-    left: 0;
-  }
-}
-/* guiding principles reuse the animated icon row from the home page */
-.why-band.plain {
-  background: transparent;
-}
-.why-item h3 {
-  margin-bottom: 0.5rem;
-  font-size: 1.3rem;
-}
-/* core values */
-.pirls .letter {
-  display: block;
-  font-family: Outfit, sans-serif;
-  font-size: 2.6rem;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--teal);
-}
-[data-bs-theme="dark"] .pirls .letter {
-  color: var(--lt);
-}
-
-/* ---- Sustainability: hero with big number, score counters ---- */
-.big-num {
-  margin: 0 0 1rem;
-  font-family: Outfit, sans-serif;
-  font-size: clamp(3rem, 8vw, 5.5rem);
-  font-weight: 700;
-  line-height: 1;
-}
-.big-num span {
-  display: block;
-  color: var(--teal);
-}
-[data-bs-theme="dark"] .big-num span {
-  color: var(--lt);
-}
-.sus-note {
-  max-width: 640px;
-}
-.sus-track {
-  max-width: 640px;
-}
-.num-xl {
-  display: block;
-  font-family: Outfit, sans-serif;
-  font-size: clamp(3rem, 8vw, 4.5rem);
-  font-weight: 700;
-  line-height: 1;
-  color: var(--teal);
-}
-[data-bs-theme="dark"] .num-xl {
-  color: var(--lt);
-}
-.num-xl.muted {
-  color: #6f8a88;
-}
-
-/* ---- Products: cards and detail modal ---- */
-.pcard {
-  display: flex;
-  flex-direction: column;
-}
-.p-thumb {
-  aspect-ratio: 4 / 3;
-}
-.pm-content {
-  --bs-modal-bg: var(--soft);
-  --bs-modal-border-color: var(--line);
-  --bs-modal-header-border-color: var(--line);
-  border-radius: 1.25rem;
-}
-.pm-content .modal-header {
-  padding: 1.25rem 1.75rem;
-}
-.pm-content .modal-title {
-  font-family: Outfit, sans-serif;
-  font-size: clamp(1.5rem, 3vw, 2.2rem);
-  font-weight: 700;
-}
-.pm-content .modal-body {
-  padding: 1.75rem;
-}
-.pm-img {
-  aspect-ratio: 3 / 4;
-  background: #fff;
-  border-radius: 1rem;
-}
-.pm-img img {
-  background: #fff;
-}
-.pm-img span {
-  color: #4b5a59;
-}
-.pm-name {
-  margin: 0;
-  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
-  font-weight: 700;
-}
-.pm-type {
-  margin: 0.5rem 0 0;
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--teal);
-}
-[data-bs-theme="dark"] .pm-type {
-  color: var(--lt);
-}
-.pm-type::after {
-  content: "";
-  display: block;
-  width: 48px;
-  height: 4px;
-  margin-top: 0.5rem;
-  border-radius: 2px;
-  background: var(--teal);
-}
-.pm-desc {
-  margin: 1.25rem 0;
-  font-size: 1.2rem;
-}
-.pm-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-  margin: 0 0 1.5rem;
-  padding: 0;
-  list-style: none;
-  border-bottom: 2px solid var(--line);
-}
-.pm-tabs .nav-link {
-  padding: 0.7rem 1.6rem;
-  border: 1px solid var(--line);
-  border-bottom: 0;
-  border-radius: 0.5rem 0.5rem 0 0;
-  font-weight: 700;
-  color: var(--teal);
-}
-[data-bs-theme="dark"] .pm-tabs .nav-link {
-  color: var(--lt);
-}
-.pm-tabs .nav-link.active {
-  border-color: var(--teal);
-  background: var(--teal);
-  color: #fff;
-}
-.pm-pane {
-  display: flex;
-  gap: 1.5rem;
-  align-items: flex-start;
-}
-.pm-ico svg {
-  width: 72px;
-  height: 72px;
-  fill: none;
-  stroke: var(--teal);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-[data-bs-theme="dark"] .pm-ico svg {
-  stroke: var(--lt);
-}
-.pm-pane h4 {
-  font-size: 1.6rem;
-  font-weight: 700;
-}
-.pm-checks {
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-.pm-checks li {
-  display: flex;
-  gap: 0.75rem;
-  align-items: center;
-  margin-bottom: 0.6rem;
-  font-size: 1.1rem;
-}
-.pm-checks svg {
-  flex-shrink: 0;
-  width: 26px;
-  height: 26px;
-  color: var(--teal);
-}
-[data-bs-theme="dark"] .pm-checks svg {
-  color: var(--lt);
-}
-@media (max-width: 575px) {
-  .pm-pane {
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-}
+    <!-- HEADER: wordmark and full-screen menu button -->
+    <header class="topbar">
+      <div class="container d-flex justify-content-between align-items-center py-2">
+        <a class="brand" href="../index.html">Blackmores</a
+        ><time class="clock" id="clock"
+          ><span class="clk-date"></span> <span class="clk-time"></span
+        ></time>
+        <div class="d-flex align-items-center gap-2">
+          <a class="back-btn" href="../index.html" aria-label="Back to Home"
+            ><svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M15 5l-7 7 7 7" /></svg
+            >Back</a
+          ><button
+            class="menu-btn"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#menu"
+            aria-controls="menu"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+    </header>
+    <!-- FULL-SCREEN MENU -->
+    <div class="offcanvas offcanvas-top h-100" id="menu" tabindex="-1" aria-label="Main menu">
+      <div class="offcanvas-header container">
+        <span class="brand text-white">Blackmores</span
+        ><button
+          class="btn-close btn-close-white"
+          data-bs-dismiss="offcanvas"
+          aria-label="Close menu"
+        ></button>
+      </div>
+      <div class="offcanvas-body container">
+        <nav aria-label="Main">
+          <a class="menu-link" href="../index.html">Home</a
+          ><a class="menu-link" href="about.html">About Us</a
+          ><a class="menu-link" href="products.html">Products</a
+          ><a class="menu-link" href="health-hub.html">Health Hub</a
+          ><a class="menu-link" href="health-calculator.html">Health Calculator</a
+          ><a class="menu-link" href="sustainability.html">Sustainability</a
+          ><a class="menu-link active" href="faq.html">FAQ &amp; Find Us</a
+          ><a class="menu-link" href="contact.html">Contact Us</a>
+        </nav>
+        <a class="menu-ext" href="https://www.blackmores.com/en-my" target="_blank" rel="noopener"
+          >Visit the official website</a
+        >
+        <div class="menu-tools mt-4">
+          <span>Theme</span>
+          <button class="btn btn-sm btn-line" data-theme="light">Light</button
+          ><button class="btn btn-sm btn-line" data-theme="dark">Dark</button>
+          <span class="ms-3">Text</span
+          ><button class="btn btn-sm btn-line" id="fMinus" aria-label="Smaller text">A-</button
+          ><button class="btn btn-sm btn-line" id="fPlus" aria-label="Larger text">A+</button>
+        </div>
+      </div>
+    </div>
+    <!-- ======== PAGE CONTENT ======== -->
+    <main id="main">
+      <section class="page-head">
+        <div class="container">
+          <h1>FAQ &amp; Find Us</h1>
+          <p class="lead mb-0">
+            Answers to common questions, and where to buy genuine Blackmores products.
+          </p>
+        </div>
+      </section>
+      <section class="container py-4" id="faq">
+        <h2 class="mb-3">Frequently Asked Questions</h2>
+        <div class="row g-2 mb-3 align-items-end">
+          <div class="col-md-6">
+            <label class="form-label" for="faqQ">Search the questions</label
+            ><input
+              class="form-control"
+              id="faqQ"
+              type="search"
+              placeholder="e.g. halal, medicine, pregnant"
+            />
+          </div>
+          <div class="col-md-6">
+            <p class="mb-0 text-muted" id="faqCount" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="accordion" id="fq">
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#f0">
+                Where does Blackmores source its ingredients?
+              </button>
+            </h3>
+            <div id="f0" class="accordion-collapse collapse show" data-bs-parent="#fq">
+              <div class="accordion-body">
+                Blackmores says it works with leading raw-material suppliers and has a sourcing team
+                that checks the supply chain for quality and for fit with its sustainability
+                principles.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                data-bs-toggle="collapse"
+                data-bs-target="#f1"
+              >
+                Are all Blackmores products halal certified?
+              </button>
+            </h3>
+            <div id="f1" class="accordion-collapse collapse" data-bs-parent="#fq">
+              <div class="accordion-body">
+                Blackmores says the majority of its products are halal certified, and the
+                certificate is shown on each product page. For products without a certificate, it
+                states they contain no pork ingredients or alcohol. Certifications are updated
+                regularly, so check the official halal list.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                data-bs-toggle="collapse"
+                data-bs-target="#f2"
+              >
+                Can I take all my supplements together?
+              </button>
+            </h3>
+            <div id="f2" class="accordion-collapse collapse" data-bs-parent="#fq">
+              <div class="accordion-body">
+                Blackmores says it is safe to take supplements together. If you have a sensitive
+                stomach, spread them across meals and take them after food.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                data-bs-toggle="collapse"
+                data-bs-target="#f3"
+              >
+                Can I take my supplements with medicines?
+              </button>
+            </h3>
+            <div id="f3" class="accordion-collapse collapse" data-bs-parent="#fq">
+              <div class="accordion-body">
+                Blackmores advises against taking medicines and supplements at the same time and
+                suggests leaving a gap of at least two hours. Ask your doctor or pharmacist about
+                your own medicines.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                data-bs-toggle="collapse"
+                data-bs-target="#f4"
+              >
+                Can pregnant or breastfeeding women take Blackmores products?
+              </button>
+            </h3>
+            <div id="f4" class="accordion-collapse collapse" data-bs-parent="#fq">
+              <div class="accordion-body">
+                Not every product is suitable. Blackmores has a product made for pregnancy and
+                breastfeeding, and recommends checking with its team and a health professional
+                before starting any supplement.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                data-bs-toggle="collapse"
+                data-bs-target="#f5"
+              >
+                Is Blackmores a B Corp?
+              </button>
+            </h3>
+            <div id="f5" class="accordion-collapse collapse" data-bs-parent="#fq">
+              <div class="accordion-body">
+                Yes. Blackmores is a certified B Corp and reports an overall B Impact score of 81.0,
+                compared with a median of 50.9 for ordinary businesses that take the assessment.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                data-bs-toggle="collapse"
+                data-bs-target="#f6"
+              >
+                What is the Blackmores story?
+              </button>
+            </h3>
+            <div id="f6" class="accordion-collapse collapse" data-bs-parent="#fq">
+              <div class="accordion-body">
+                Blackmores was founded in 1932 and is a natural health company with Australian
+                heritage, now a subsidiary of Kirin Holdings and operating in 11 markets across
+                Asia-Pacific and Greater China. Its 2025 to 2027 vision is to connect 1 billion
+                people to the healing power of nature. Its brands include Blackmores, BioCeuticals
+                and Blackmores Institute.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                data-bs-toggle="collapse"
+                data-bs-target="#f7"
+              >
+                How does Blackmores check the quality of its products?
+              </button>
+            </h3>
+            <div id="f7" class="accordion-collapse collapse" data-bs-parent="#fq">
+              <div class="accordion-body">
+                Blackmores says every product passes more than 30 quality checks during
+                manufacturing and that a sample from every batch is kept for ongoing testing.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                data-bs-toggle="collapse"
+                data-bs-target="#f8"
+              >
+                How do I know a product is genuine?
+              </button>
+            </h3>
+            <div id="f8" class="accordion-collapse collapse" data-bs-parent="#fq">
+              <div class="accordion-body">
+                Registered health supplements in Malaysia must show a Ministry of Health
+                registration number on the pack. Blackmores also points to the Farmatag hologram
+                label, which carries a unique code.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                data-bs-toggle="collapse"
+                data-bs-target="#f9"
+              >
+                Can I take more or less than the recommended dose?
+              </button>
+            </h3>
+            <div id="f9" class="accordion-collapse collapse" data-bs-parent="#fq">
+              <div class="accordion-body">
+                Follow the dose on the label. If you think you need a different amount, speak to a
+                healthcare professional about your situation first.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                data-bs-toggle="collapse"
+                data-bs-target="#f10"
+              >
+                Who can I ask about supplements for me and my family?
+              </button>
+            </h3>
+            <div id="f10" class="accordion-collapse collapse" data-bs-parent="#fq">
+              <div class="accordion-body">
+                You can call the Blackmores Health Advisory line on 03-5022 8263 or use the official
+                contact page. A doctor or pharmacist can also advise you.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                data-bs-toggle="collapse"
+                data-bs-target="#f11"
+              >
+                Can I take supplements with tea or coffee?
+              </button>
+            </h3>
+            <div id="f11" class="accordion-collapse collapse" data-bs-parent="#fq">
+              <div class="accordion-body">
+                Blackmores suggests leaving about one hour before or after tea or coffee, because
+                caffeine may affect how well some vitamins are absorbed.
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                data-bs-toggle="collapse"
+                data-bs-target="#f12"
+              >
+                Is this the official Blackmores website?
+              </button>
+            </h3>
+            <div id="f12" class="accordion-collapse collapse" data-bs-parent="#fq">
+              <div class="accordion-body">
+                No. This is a student project for UiTM IMD318. For real orders, advice or product
+                questions, use the official Blackmores Malaysia website.
+              </div>
+            </div>
+          </div>
+        </div>
+        <p id="faqNone" class="mt-3" hidden>
+          No questions match. Try another word or <a href="contact.html">contact us</a>.
+        </p>
+        <p class="small mt-4">
+          Answers are summarised from the FAQs on the
+          <a href="https://www.blackmores.com/en-my/contact-us" target="_blank" rel="noopener"
+            >official Blackmores Malaysia contact page</a
+          >. General information only, not medical advice.
+        </p>
+      </section>
+      <section class="band" id="find-us">
+        <div class="container">
+          <h2>Where to find us</h2>
+          <p class="mb-4">
+            Find out where to buy genuine Blackmores vitamins and supplements from the official list
+            of Malaysian retailers.
+          </p>
+          <!-- To add a logo: save it in images/stores/ using the file name in each card (e.g. shopee.png). To change a link, edit the href of the card. -->
+          <div class="row g-3">
+            <div class="col-6 col-lg-4">
+              <a
+                class="store"
+                href="https://shopee.com.my/blackmores.os"
+                target="_blank"
+                rel="noopener"
+                ><div class="store-img">
+                  <span>Add logo here</span
+                  ><img
+                    src="../images/stores1.jpg"
+                    alt="Shopee logo"
+                    onload="this.previousElementSibling.hidden=true"
+                    onerror="this.remove()"
+                  />
+                </div>
+                <h3>Shopee</h3>
+                <small>Shop Blackmores</small></a
+              >
+            </div>
+            <div class="col-6 col-lg-4">
+              <a
+                class="store"
+                href="https://www.lazada.com.my/shop/blackmores-official-store/"
+                target="_blank"
+                rel="noopener"
+                ><div class="store-img">
+                  <span>Add logo here</span
+                  ><img
+                    src="../images/stores2.jpg"
+                    alt="Lazada logo"
+                    onload="this.previousElementSibling.hidden=true"
+                    onerror="this.remove()"
+                  />
+                </div>
+                <h3>Lazada</h3>
+                <small>Shop Blackmores</small></a
+              >
+            </div>
+            <div class="col-6 col-lg-4">
+              <a
+                class="store"
+                href="https://www.watsons.com.my/all-brands/b/153130/blackmores"
+                target="_blank"
+                rel="noopener"
+                ><div class="store-img">
+                  <span>Add logo here</span
+                  ><img
+                    src="../images/stores3.jpg"
+                    alt="Watsons logo"
+                    onload="this.previousElementSibling.hidden=true"
+                    onerror="this.remove()"
+                  />
+                </div>
+                <h3>Watsons</h3>
+                <small>Shop Blackmores</small></a
+              >
+            </div>
+            <div class="col-6 col-lg-4">
+              <a
+                class="store"
+                href="https://www.blackmores.com/en-my/where-to-find-us"
+                target="_blank"
+                rel="noopener"
+                ><div class="store-img">
+                  <span>Add logo here</span
+                  ><img
+                    src="../images/stores4.jpg"
+                    alt="Guardian logo"
+                    onload="this.previousElementSibling.hidden=true"
+                    onerror="this.remove()"
+                  />
+                </div>
+                <h3>Guardian</h3>
+                <small>See official list</small></a
+              >
+            </div>
+            <div class="col-6 col-lg-4">
+              <a
+                class="store"
+                href="https://estore.caring2u.com/collections/blackmores"
+                target="_blank"
+                rel="noopener"
+                ><div class="store-img">
+                  <span>Add logo here</span
+                  ><img
+                    src="../images/stores5.jpg"
+                    alt="CARiNG Pharmacy logo"
+                    onload="this.previousElementSibling.hidden=true"
+                    onerror="this.remove()"
+                  />
+                </div>
+                <h3>CARiNG Pharmacy</h3>
+                <small>Shop Blackmores</small></a
+              >
+            </div>
+            <div class="col-6 col-lg-4">
+              <a
+                class="store"
+                href="https://www.blackmores.com/en-my/where-to-find-us"
+                target="_blank"
+                rel="noopener"
+                ><div class="store-img">
+                  <span>Add logo here</span
+                  ><img
+                    src="../images/stores6.jpg"
+                    alt="BIG Pharmacy logo"
+                    onload="this.previousElementSibling.hidden=true"
+                    onerror="this.remove()"
+                  />
+                </div>
+                <h3>BIG Pharmacy</h3>
+                <small>See official list</small></a
+              >
+            </div>
+            <div class="col-6 col-lg-4">
+              <a
+                class="store"
+                href="https://www.blackmores.com/en-my/where-to-find-us"
+                target="_blank"
+                rel="noopener"
+                ><div class="store-img">
+                  <span>Add logo here</span
+                  ><img
+                    src="../images/stores7.jpg"
+                    alt="Alpro Pharmacy logo"
+                    onload="this.previousElementSibling.hidden=true"
+                    onerror="this.remove()"
+                  />
+                </div>
+                <h3>Alpro Pharmacy</h3>
+                <small>See official list</small></a
+              >
+            </div>
+            <div class="col-6 col-lg-4">
+              <a
+                class="store"
+                href="https://www.blackmores.com/en-my/where-to-find-us"
+                target="_blank"
+                rel="noopener"
+                ><div class="store-img">
+                  <span>Add logo here</span
+                  ><img
+                    src="../images/stores8.jpg"
+                    alt="Healthlane Pharmacy logo"
+                    onload="this.previousElementSibling.hidden=true"
+                    onerror="this.remove()"
+                  />
+                </div>
+                <h3>Healthlane Pharmacy</h3>
+                <small>See official list</small></a
+              >
+            </div>
+            <div class="col-6 col-lg-4">
+              <a
+                class="store"
+                href="https://www.blackmores.com/en-my/where-to-find-us"
+                target="_blank"
+                rel="noopener"
+                ><div class="store-img">
+                  <span>Add logo here</span
+                  ><img
+                    src="../images/stores9.jpg"
+                    alt="Sunway Multicare logo"
+                    onload="this.previousElementSibling.hidden=true"
+                    onerror="this.remove()"
+                  />
+                </div>
+                <h3>Sunway Multicare</h3>
+                <small>See official list</small></a
+              >
+            </div>
+          </div>
+          <p class="mt-4 mb-0">
+            <a
+              href="https://www.blackmores.com/en-my/where-to-find-us"
+              target="_blank"
+              rel="noopener"
+              >See the full official retailer list</a
+            >
+          </p>
+        </div>
+      </section>
+    </main>
+    <!-- FOOTER -->
+    <footer class="foot">
+      <div class="container py-5">
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-5">
+            <div class="foot-cta">
+              <h2>Contact us</h2>
+              <p>
+                Get in touch with the Blackmores Malaysia team for product questions, health advice
+                and feedback.
+              </p>
+              <a class="btn-cta" href="contact.html">Contact us</a>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <h2 class="h6">Prepared by</h2>
+            <ul class="list-unstyled small mb-0">
+              <li>Muhammad Syahmi Bin Zaidi (2024202226)</li>
+              <li>Muhammad Aqif Bin Juhari (2024435404)</li>
+              <li>Siti Hawa Ramadani (2024276682)</li>
+              <li>Umairah Naqeebah Binti Ismail (2024201234)</li>
+              <li>Huda Syuhada Binti Kaharuddin (2024274732)</li>
+              <li>Nur Insyirah Hanim Binti Khairy (2024416002)</li>
+            </ul>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <h2 class="h6">Site</h2>
+            <ul class="list-unstyled small mb-0">
+              <li><a href="../index.html">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="products.html">Products</a></li>
+              <li><a href="health-hub.html">Health Hub</a></li>
+              <li><a href="health-calculator.html">Health Calculator</a></li>
+              <li><a href="sustainability.html">Sustainability</a></li>
+              <li><a href="faq.html">FAQ &amp; Find Us</a></li>
+              <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+          </div>
+        </div>
+        <hr />
+        <div class="d-flex justify-content-between align-items-end gap-3">
+          <p class="small mb-0">
+            Student project for UiTM IMD318. Not the official Blackmores website. Brand names belong
+            to their owners. Health information is general only: always read the label and speak to
+            a healthcare professional.
+          </p>
+          <a class="to-top" href="#" aria-label="Back to top" title="Back to top"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 19V5M5 12l7-7 7 7"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+          ></a>
+        </div>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/faq.js"></script>
+  </body>
+</html>
