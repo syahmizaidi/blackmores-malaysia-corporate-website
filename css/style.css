@@ -738,7 +738,7 @@ html {
   color: var(--lt);
 }
 
-/* ---- About Us: image slots, timeline, core values ---- */
+/* ---- About Us: intro image, timeline, guiding principles, core values ---- */
 .about-img {
   aspect-ratio: 4 / 3;
   margin-bottom: 0;
@@ -750,34 +750,55 @@ html {
 .store-img.loaded {
   border-color: transparent;
 }
+/* timeline: alternates left and right, one column on phones */
 .tl {
   position: relative;
   margin: 0;
-  padding: 0 0 0 1.5rem;
+  padding: 0;
   list-style: none;
-  border-left: 3px solid var(--line);
+}
+.tl::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  background: var(--line);
+  transform: translateX(-50%);
 }
 .tl li {
   position: relative;
-  margin-bottom: 1.5rem;
+  width: 50%;
+  padding: 0 2.5rem 2rem 0;
+  text-align: right;
+}
+.tl li:nth-child(even) {
+  margin-left: 50%;
+  padding: 0 0 2rem 2.5rem;
+  text-align: left;
 }
 .tl li::before {
   content: "";
   position: absolute;
   top: 0.45rem;
-  left: calc(-1.5rem - 9px);
+  right: -8px;
   width: 15px;
   height: 15px;
   border: 3px solid var(--soft);
   border-radius: 50%;
   background: var(--teal);
 }
+.tl li:nth-child(even)::before {
+  right: auto;
+  left: -8px;
+}
 [data-bs-theme="dark"] .tl li::before {
   background: var(--lt);
 }
 .tl b {
   font-family: Outfit, sans-serif;
-  font-size: 1.4rem;
+  font-size: 1.5rem;
   color: var(--teal);
 }
 [data-bs-theme="dark"] .tl b {
@@ -786,6 +807,32 @@ html {
 .tl p {
   margin: 0;
 }
+@media (max-width: 767px) {
+  .tl::before {
+    left: 7px;
+  }
+  .tl li,
+  .tl li:nth-child(even) {
+    width: 100%;
+    margin-left: 0;
+    padding: 0 0 1.75rem 2.25rem;
+    text-align: left;
+  }
+  .tl li::before,
+  .tl li:nth-child(even)::before {
+    right: auto;
+    left: 0;
+  }
+}
+/* guiding principles reuse the animated icon row from the home page */
+.why-band.plain {
+  background: transparent;
+}
+.why-item h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.3rem;
+}
+/* core values */
 .pirls .letter {
   display: block;
   font-family: Outfit, sans-serif;
