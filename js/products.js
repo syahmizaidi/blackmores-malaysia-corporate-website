@@ -228,7 +228,7 @@
             (p) => `
       <div class="col-sm-6 col-lg-4">
         <article class="card-x pcard">
-          <div class="store-img p-thumb"><span>Add image</span><img src="../images/products/${p[1]}.png" alt="${p[0]}" loading="lazy" onload="this.previousElementSibling.hidden=true;this.parentElement.classList.add('loaded')" onerror="this.remove()"></div>
+          <div class="store-img p-thumb"><span>Add image</span><img src="../images/products${p[4] + 1}.jpg" alt="${p[0]}" loading="lazy" onload="this.previousElementSibling.hidden=true;this.parentElement.classList.add('loaded')" onerror="this.remove()"></div>
           <span class="badge badge-h align-self-start">Halal certified</span>
           <h2 class="h5 mt-2">${p[0]}</h2>
           <p class="small mb-1">${CATS[p[3]]}</p>
@@ -243,7 +243,7 @@
 
   function show(i) {
     const [name, slug, pack, cat] = P[i];
-    const [ic, intro, bullets] = BEN[cat];
+    const [, intro, bullets] = BEN[cat];
     const url = OFFICIAL + slug;
     $("pmT").textContent = name;
     $("pmName").textContent = name;
@@ -262,11 +262,11 @@
       img.hidden = true;
     };
     img.alt = name;
-    img.src = "../images/products/" + slug + ".png";
+    img.src = "../images/products" + (i + 1) + ".jpg";
     const pane = (icon, title, body) =>
       `<div class="pm-pane"><span class="pm-ico">${svg(ICON[icon])}</span><div><h4>${title}</h4>${body}</div></div>`;
     $("t1").innerHTML = pane(
-      ic,
+      "heart",
       "Benefits",
       `<p>${intro}</p><ul class="pm-checks">${bullets.map((b) => `<li>${check}${b}</li>`).join("")}</ul>`,
     );
