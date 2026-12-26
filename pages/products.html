@@ -2,7 +2,7 @@
 <!--
   Project : IMD318 Group Project, UiTM (student project, not the official Blackmores website)
   File    : pages/products.html
-  Purpose : Products: search, filter, detail modal with tabs
+  Purpose : Products: 33 halal certified products, search, category filter and detail modal with tabs
 -->
 <html lang="en">
   <head>
@@ -101,67 +101,78 @@
       <section class="page-head">
         <div class="container">
           <h1>Products</h1>
-          <p class="lead mb-0">Filter by health category, ingredient or dietary need.</p>
+          <p class="lead mb-0">All 33 products on the official Blackmores Malaysia halal list.</p>
         </div>
       </section>
       <section class="container py-4">
         <div class="row g-2 mb-3">
-          <div class="col-md-4">
+          <div class="col-md-6">
             <label class="form-label" for="q">Search</label
-            ><input class="form-control" id="q" placeholder="e.g. omega, vitamin d" />
+            ><input class="form-control" id="q" placeholder="e.g. omega, vitamin d, calcium" />
           </div>
-          <div class="col-md-4">
+          <div class="col-md-6">
             <label class="form-label" for="cat">Category</label
             ><select class="form-select" id="cat">
               <option value="">All categories</option>
             </select>
           </div>
-          <div class="col-md-4 d-flex align-items-end">
-            <div class="form-check">
-              <input class="form-check-input" type="checkbox" id="halal" /><label
-                class="form-check-label"
-                for="halal"
-                >Halal certified only</label
-              >
-            </div>
-          </div>
         </div>
         <p id="count" aria-live="polite"></p>
         <div class="row g-3" id="grid"></div>
         <p class="small mt-4">
-          Sample data for a student project. Verify details on the official label. Always read the
-          label and follow the directions for use.
+          Product names and the halal list are taken from the
+          <a href="https://www.blackmores.com/en-my/products/halal" target="_blank" rel="noopener"
+            >official Blackmores Malaysia halal page</a
+          >. Categories and summaries are general information grouped by our team for this student
+          project. Always read the label and follow the directions for use.
         </p>
       </section>
-      <div class="modal fade" id="pm" tabindex="-1">
-        <div class="modal-dialog modal-lg">
-          <div class="modal-content">
+      <div class="modal fade" id="pm" tabindex="-1" aria-labelledby="pmT">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+          <div class="modal-content pm-content">
             <div class="modal-header">
-              <h2 class="modal-title h5" id="pmT"></h2>
+              <h2 class="modal-title" id="pmT"></h2>
               <button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-              <ul class="nav nav-tabs">
-                <li class="nav-item">
-                  <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#t1">
-                    Benefits
-                  </button>
-                </li>
-                <li class="nav-item">
-                  <button class="nav-link" data-bs-toggle="tab" data-bs-target="#t2">
-                    Ingredients
-                  </button>
-                </li>
-                <li class="nav-item">
-                  <button class="nav-link" data-bs-toggle="tab" data-bs-target="#t3">
-                    Directions
-                  </button>
-                </li>
-              </ul>
-              <div class="tab-content pt-3">
-                <div class="tab-pane fade show active" id="t1"></div>
-                <div class="tab-pane fade" id="t2"></div>
-                <div class="tab-pane fade" id="t3"></div>
+              <div class="row g-4">
+                <div class="col-md-5 col-lg-4">
+                  <div class="store-img pm-img">
+                    <span id="pmPh">Add product image</span><img id="pmImg" alt="" hidden />
+                  </div>
+                </div>
+                <div class="col-md-7 col-lg-8">
+                  <h3 class="pm-name" id="pmName"></h3>
+                  <p class="pm-type">Health supplement</p>
+                  <p class="pm-desc" id="pmDesc"></p>
+                  <ul class="pm-tabs" role="tablist">
+                    <li>
+                      <button
+                        class="nav-link active"
+                        data-bs-toggle="tab"
+                        data-bs-target="#t1"
+                        role="tab"
+                      >
+                        Benefits
+                      </button>
+                    </li>
+                    <li>
+                      <button class="nav-link" data-bs-toggle="tab" data-bs-target="#t2" role="tab">
+                        Ingredients
+                      </button>
+                    </li>
+                    <li>
+                      <button class="nav-link" data-bs-toggle="tab" data-bs-target="#t3" role="tab">
+                        Directions
+                      </button>
+                    </li>
+                  </ul>
+                  <div class="tab-content">
+                    <div class="tab-pane fade show active" id="t1"></div>
+                    <div class="tab-pane fade" id="t2"></div>
+                    <div class="tab-pane fade" id="t3"></div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
