@@ -1099,3 +1099,19 @@ html {
     font-size: 1.5rem;
   }
 }
+
+/* ---- Team photos link to personal websites ---- */
+.team-link {
+  display: block;
+  border-radius: 1rem;
+}
+.team-link .team-photo {
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.team-link:hover .team-photo,
+.team-link:focus-visible .team-photo {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
