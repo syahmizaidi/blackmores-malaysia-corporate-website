@@ -1089,6 +1089,10 @@ html {
     font-size: 0.8rem;
   }
 }
-.tile-wide {
-  min-height: 200px;
+
+/* ---- Home: 4 tiles per row on large screens ---- */
+@media (min-width: 992px) {
+  .tile h2 {
+    font-size: 1.5rem;
+  }
 }
