@@ -1044,3 +1044,38 @@ html {
     animation: none;
   }
 }
+
+/* ---- Meet the Team ---- */
+.member-img {
+  aspect-ratio: 1 / 1;
+  margin-bottom: 1rem;
+}
+.member-img img {
+  padding: 0;
+  object-fit: cover;
+}
+.member-role {
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  color: var(--teal);
+}
+[data-bs-theme="dark"] .member-role {
+  color: var(--lt);
+}
+
+/* ---- Meet the Team ---- */
+.team-photo {
+  aspect-ratio: 1 / 1;
+}
+.team-photo img {
+  padding: 0;
+  object-fit: cover;
+}
+.team-role {
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  color: var(--teal);
+}
+[data-bs-theme="dark"] .team-role {
+  color: var(--lt);
+}
