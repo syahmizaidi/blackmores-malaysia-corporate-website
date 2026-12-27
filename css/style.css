@@ -887,7 +887,10 @@ html {
   flex-direction: column;
 }
 .p-thumb {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
+}
+.p-thumb img {
+  padding: 0;
 }
 .pm-content {
   --bs-modal-bg: var(--soft);
