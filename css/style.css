@@ -300,7 +300,7 @@ a.tile:hover {
   transform: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  * {
+- {
     transition: none !important;
     animation: none !important;
   }
@@ -319,7 +319,7 @@ a.tile:hover {
   content: "";
   position: absolute;
   inset: 0;
-  background: url("../images/hero.jpg") right bottom / contain no-repeat;
+  background: url("../images/hero.png") right bottom / contain no-repeat;
   pointer-events: none;
 }
 .hero .container {
