@@ -1079,3 +1079,16 @@ html {
 [data-bs-theme="dark"] .team-role {
   color: var(--lt);
 }
+
+/* ---- Header brand (longer name) and wide home tile ---- */
+@media (max-width: 575px) {
+  .brand {
+    font-size: 1.15rem;
+  }
+  .clock {
+    font-size: 0.8rem;
+  }
+}
+.tile-wide {
+  min-height: 200px;
+}
