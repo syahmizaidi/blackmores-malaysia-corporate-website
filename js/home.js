@@ -11,15 +11,6 @@
         `<div class="col-md-4 reveal show"><div class="card-x"><span class="badge badge-h">${a.tag}</span><h3 class="mt-2">${a.t}</h3><p class="small">Source: ${a.org}</p><a href="${a.url}" target="_blank" rel="noopener">Read the full article</a></div></div>`,
     )
     .join("");
-  const tips = [
-    "Drink water through the day.",
-    "Walk 30 minutes, five days a week.",
-    "Sleep 7 to 9 hours.",
-    "Eat a rainbow of vegetables.",
-  ];
-  document.getElementById("tipBtn").onclick = () => {
-    document.getElementById("tipOut").textContent = tips[Math.floor(Math.random() * tips.length)];
-  };
 
   // ---- Looping typewriter text in the hero ----
   const words = ["your heart", "your bones", "your immunity", "every day"];
@@ -69,5 +60,36 @@
     setTimeout(end, 3600);
   } else if (splash) {
     splash.remove();
+  }
+
+  // ---- Video carousel: previous and next with the arrows, dots or arrow keys ----
+  const stage = document.getElementById("vidStage");
+  if (stage) {
+    const slides = [...stage.querySelectorAll(".vid-slide")];
+    const dots = [...document.querySelectorAll("#vidDots button")];
+    const count = document.getElementById("vidCount");
+    let cur = 0;
+    function go(n) {
+      slides[cur].querySelector("video").pause();
+      cur = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => (s.hidden = i !== cur));
+      dots.forEach((d, i) => {
+        d.classList.toggle("on", i === cur);
+        d.setAttribute("aria-current", i === cur ? "true" : "false");
+      });
+      count.textContent = "Video " + (cur + 1) + " of " + slides.length;
+    }
+    stage.querySelector(".vid-prev").addEventListener("click", () => go(cur - 1));
+    stage.querySelector(".vid-next").addEventListener("click", () => go(cur + 1));
+    dots.forEach((d, i) => d.addEventListener("click", () => go(i)));
+    document.getElementById("videos").addEventListener("keydown", (e) => {
+      if (e.target.tagName === "VIDEO") return;
+      if (e.key === "ArrowLeft") go(cur - 1);
+      if (e.key === "ArrowRight") go(cur + 1);
+    });
+    slides.forEach((s) => {
+      s.querySelector("source").addEventListener("error", () => s.classList.add("missing"));
+    });
+    go(0);
   }
 })();
