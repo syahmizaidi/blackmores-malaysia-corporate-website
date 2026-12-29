@@ -43,4 +43,25 @@
     $("out").innerHTML =
       '<div class="card-x"><p class="mb-0">Fill in the form to see your results.</p></div>';
   };
+
+  // ---- Daily wellness tip ----
+  const tips = [
+    "Drink water through the day.",
+    "Walk 30 minutes, five days a week.",
+    "Sleep 7 to 9 hours each night.",
+    "Eat a rainbow of vegetables.",
+    "Take a short stretch break every hour you sit.",
+    "Switch off screens 30 minutes before bed.",
+    "Take a few slow, deep breaths when you feel stressed.",
+    "Spend some time outdoors in daylight each day.",
+  ];
+  let last = -1;
+  $("tipBtn").onclick = () => {
+    let i;
+    do {
+      i = Math.floor(Math.random() * tips.length);
+    } while (i === last);
+    last = i;
+    $("tipOut").textContent = tips[i];
+  };
 })();
