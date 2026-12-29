@@ -319,7 +319,7 @@ a.tile:hover {
   content: "";
   position: absolute;
   inset: 0;
-  background: url("../images/hero.jpg") right bottom / contain no-repeat;
+  background: url("../images/hero.png") right bottom / contain no-repeat;
   pointer-events: none;
 }
 .hero .container {
@@ -1248,4 +1248,131 @@ html {
 .splash-active:not(.splash-leaving) .hero::after {
   opacity: 0;
   animation: none;
+}
+
+/* ---- Home: video carousel (1080 x 1350 px, ratio 4:5) ---- */
+.vid-stage {
+  position: relative;
+  max-width: 420px;
+  margin: 0 auto;
+}
+.vid-slide {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: #000;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+}
+.vid-slide video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.vid-ph {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 1rem;
+  font-size: 0.9rem;
+  text-align: center;
+  color: #9fb3b1;
+}
+.vid-slide:not(.missing) .vid-ph {
+  display: none;
+}
+.vid-slide.missing video {
+  display: none;
+}
+.vid-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 2px solid var(--tx);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--tx);
+  transform: translateY(-50%);
+}
+.vid-prev {
+  left: -70px;
+}
+.vid-next {
+  right: -70px;
+}
+.vid-nav:hover {
+  border-color: var(--lt);
+  background: var(--lt);
+  color: #04201f;
+}
+.vid-nav svg {
+  width: 22px;
+  height: 22px;
+}
+.vid-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+.vid-dots button {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 2px solid var(--tx);
+  border-radius: 50%;
+  background: none;
+}
+.vid-dots button.on {
+  border-color: var(--teal);
+  background: var(--teal);
+}
+@media (max-width: 575px) {
+  .vid-prev {
+    left: 8px;
+  }
+  .vid-next {
+    right: 8px;
+  }
+  .vid-nav {
+    border-color: #fff;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+  }
+}
+
+/* ---- Health Calculator: daily tip ---- */
+.tip-out {
+  min-height: 2.6rem;
+  font-family: Outfit, sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+/* ---- About Us: achievements ---- */
+.ach-img {
+  aspect-ratio: 1 / 1;
+}
+.ach-img img {
+  padding: 0;
+  object-fit: cover;
+}
+.ach-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+.ach-award {
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  color: var(--teal);
+}
+[data-bs-theme="dark"] .ach-award {
+  color: var(--lt);
 }
