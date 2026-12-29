@@ -43,4 +43,31 @@
     setTimeout(tick, delay);
   }
   tick();
+
+  // ---- Welcome screen: plays once per visit, then slides away ----
+  const splash = document.getElementById("splash");
+  const root = document.documentElement;
+  if (splash && root.classList.contains("splash-active")) {
+    let done = false;
+    const end = () => {
+      if (done) return;
+      done = true;
+      try {
+        sessionStorage.setItem("splashSeen", "1");
+      } catch (e) {}
+      root.classList.add("splash-leaving");
+      splash.classList.add("leaving");
+      setTimeout(() => {
+        root.classList.remove("splash-active", "splash-leaving");
+        splash.remove();
+      }, 900);
+    };
+    splash.querySelector(".splash-skip").addEventListener("click", end);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") end();
+    });
+    setTimeout(end, 3600);
+  } else if (splash) {
+    splash.remove();
+  }
 })();
