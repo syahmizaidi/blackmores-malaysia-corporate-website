@@ -309,27 +309,115 @@
         <div class="row g-3" id="latest"></div>
         <a class="btn btn-dark mt-3 rounded-pill" href="pages/health-hub.html">All articles</a>
       </section>
-      <section class="band">
-        <div class="container">
-          <h2 class="mb-4">Watch and listen</h2>
-          <div class="row g-4">
-            <div class="col-md-7">
-              <video class="w-100 rounded" controls preload="none" poster="images/video-poster.jpg">
-                <source src="video/intro.mp4" type="video/mp4" />
+      <section class="band" id="videos">
+        <div class="container text-center">
+          <h2 class="mb-4">Watch our video</h2>
+          <div
+            class="vid-stage"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Video carousel"
+            tabindex="0"
+            id="vidStage"
+          >
+            <button type="button" class="vid-nav vid-prev" aria-label="Previous video">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M15 5l-7 7 7 7"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <div class="vid-slide">
+              <video
+                class="vid"
+                controls
+                playsinline
+                preload="metadata"
+                aria-label="Blackmores video 1"
+              >
+                <source src="video/video1.mp4" type="video/mp4" />
                 Your browser does not support video.
               </video>
-              <p class="small mt-1">Add your own video as video/intro.mp4</p>
+              <p class="vid-ph">Add video/video1.mp4 (1080 x 1350 px)</p>
             </div>
-            <div class="col-md-5">
-              <h3 class="h5">One-minute wellness tip</h3>
-              <audio class="w-100" controls preload="none">
-                <source src="audio/tip.mp3" type="audio/mpeg" />
-              </audio>
-              <p class="small mt-1">Add your own recording as audio/tip.mp3</p>
-              <button class="btn btn-teal" id="tipBtn">Show me a daily tip</button>
-              <p class="mt-2 fw-bold" id="tipOut" aria-live="polite"></p>
+            <div class="vid-slide" hidden>
+              <video
+                class="vid"
+                controls
+                playsinline
+                preload="metadata"
+                aria-label="Blackmores video 2"
+              >
+                <source src="video/video2.mp4" type="video/mp4" />
+                Your browser does not support video.
+              </video>
+              <p class="vid-ph">Add video/video2.mp4 (1080 x 1350 px)</p>
             </div>
+            <div class="vid-slide" hidden>
+              <video
+                class="vid"
+                controls
+                playsinline
+                preload="metadata"
+                aria-label="Blackmores video 3"
+              >
+                <source src="video/video3.mp4" type="video/mp4" />
+                Your browser does not support video.
+              </video>
+              <p class="vid-ph">Add video/video3.mp4 (1080 x 1350 px)</p>
+            </div>
+            <div class="vid-slide" hidden>
+              <video
+                class="vid"
+                controls
+                playsinline
+                preload="metadata"
+                aria-label="Blackmores video 4"
+              >
+                <source src="video/video4.mp4" type="video/mp4" />
+                Your browser does not support video.
+              </video>
+              <p class="vid-ph">Add video/video4.mp4 (1080 x 1350 px)</p>
+            </div>
+            <div class="vid-slide" hidden>
+              <video
+                class="vid"
+                controls
+                playsinline
+                preload="metadata"
+                aria-label="Blackmores video 5"
+              >
+                <source src="video/video5.mp4" type="video/mp4" />
+                Your browser does not support video.
+              </video>
+              <p class="vid-ph">Add video/video5.mp4 (1080 x 1350 px)</p>
+            </div>
+            <button type="button" class="vid-nav vid-next" aria-label="Next video">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M9 5l7 7-7 7"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
           </div>
+          <div class="vid-dots" id="vidDots">
+            <button type="button" aria-label="Go to video 1"></button
+            ><button type="button" aria-label="Go to video 2"></button
+            ><button type="button" aria-label="Go to video 3"></button
+            ><button type="button" aria-label="Go to video 4"></button
+            ><button type="button" aria-label="Go to video 5"></button>
+          </div>
+          <p class="small mt-2 mb-0" id="vidCount" aria-live="polite"></p>
         </div>
       </section>
     </main>
