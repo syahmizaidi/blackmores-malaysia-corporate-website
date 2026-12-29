@@ -24,9 +24,25 @@
     <link href="css/style.css" rel="stylesheet" />
     <script>
       document.documentElement.classList.add("js");
+      try {
+        var seen = sessionStorage.getItem("splashSeen");
+        var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!seen && !calm) document.documentElement.classList.add("splash-active");
+      } catch (e) {}
     </script>
   </head>
   <body>
+    <!-- WELCOME SCREEN: plays once per visit, can be skipped -->
+    <div class="splash" id="splash" role="dialog" aria-label="Welcome to Blackmores Malaysia">
+      <div class="splash-glow"></div>
+      <div class="splash-inner">
+        <img class="splash-img" src="images/splash.png" alt="" width="177" height="277" />
+        <p class="splash-hi">Welcome to</p>
+        <h2 class="splash-name">Blackmores Malaysia</h2>
+        <div class="splash-bar"><span></span></div>
+      </div>
+      <button class="btn btn-sm btn-line splash-skip" type="button">Skip</button>
+    </div>
     <a class="visually-hidden-focusable" href="#main">Skip to content</a>
 
     <!-- HEADER: wordmark and full-screen menu button -->
