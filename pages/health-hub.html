@@ -1,8 +1,8 @@
 <!doctype html>
 <!--
   Project : IMD318 Group Project, UiTM (student project, not the official Blackmores website)
-  File    : pages/health-hub.html
-  Purpose : Health Hub: article cards, topic filter, article modal
+  File    : pages/health-calculator.html
+  Purpose : Health Calculator: BMI, daily energy and water intake
 -->
 <html lang="en">
   <head>
@@ -10,9 +10,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Student project (UiTM IMD318): Blackmores Malaysia corporate website. Health Hub"
+      content="Student project (UiTM IMD318): Blackmores Malaysia corporate website. Health Calculator"
     />
-    <title>Health Hub | Blackmores Malaysia (Student Project)</title>
+    <title>Health Calculator | Blackmores Malaysia (Student Project)</title>
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
       rel="stylesheet"
@@ -77,8 +77,8 @@
           <a class="menu-link" href="../index.html">Home</a
           ><a class="menu-link" href="about.html">About Us</a
           ><a class="menu-link" href="products.html">Products</a
-          ><a class="menu-link active" href="health-hub.html">Health Hub</a
-          ><a class="menu-link" href="health-calculator.html">Health Calculator</a
+          ><a class="menu-link" href="health-hub.html">Health Hub</a
+          ><a class="menu-link active" href="health-calculator.html">Health Calculator</a
           ><a class="menu-link" href="sustainability.html">Sustainability</a
           ><a class="menu-link" href="faq.html">FAQ</a
           ><a class="menu-link" href="team.html">Meet the Team</a
@@ -93,24 +93,94 @@
     <main id="main">
       <section class="page-head">
         <div class="container">
-          <h1>Health Hub</h1>
-          <p class="lead mb-0">Articles by the IMD318 content team, with sources and dates.</p>
+          <h1>Health Calculator</h1>
+          <p class="lead mb-0">
+            Estimate your BMI, daily energy needs and water intake. For adults only.
+          </p>
         </div>
       </section>
       <section class="container py-4">
-        <div class="mb-3" id="chips" role="group" aria-label="Filter articles"></div>
-        <div class="row g-3" id="arts"></div>
-
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <form id="calc" class="card-x needs-validation" novalidate>
+              <div class="mb-2">
+                <label class="form-label" for="sex">Sex</label
+                ><select class="form-select" id="sex">
+                  <option>Female</option>
+                  <option>Male</option>
+                </select>
+              </div>
+              <div class="row g-2 mb-2">
+                <div class="col-4">
+                  <label class="form-label" for="age">Age</label
+                  ><input class="form-control" id="age" type="number" min="18" max="80" required />
+                </div>
+                <div class="col-4">
+                  <label class="form-label" for="ht">Height (cm)</label
+                  ><input class="form-control" id="ht" type="number" min="120" max="220" required />
+                </div>
+                <div class="col-4">
+                  <label class="form-label" for="wt">Weight (kg)</label
+                  ><input
+                    class="form-control"
+                    id="wt"
+                    type="number"
+                    min="30"
+                    max="250"
+                    step="0.1"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="invalid-feedback">
+                Enter age 18 to 80, height 120 to 220 cm and weight 30 to 250 kg.
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="act">Activity level</label
+                ><select class="form-select" id="act">
+                  <option value="1.2">Mostly sitting</option>
+                  <option value="1.375">Light exercise 1 to 3 days a week</option>
+                  <option value="1.55">Moderate exercise 3 to 5 days a week</option>
+                  <option value="1.725">Hard exercise 6 to 7 days a week</option>
+                </select>
+              </div>
+              <button class="btn btn-teal">Calculate</button>
+              <button type="reset" class="btn btn-outline-secondary rounded-pill" id="rst">
+                Reset
+              </button>
+            </form>
+          </div>
+          <div class="col-lg-7" id="out" aria-live="polite">
+            <div class="card-x"><p class="mb-0">Fill in the form to see your results.</p></div>
+          </div>
+        </div>
         <p class="small mt-4">
-          Useful links:
-          <a href="https://www.moh.gov.my" target="_blank" rel="noopener"
-            >Ministry of Health Malaysia</a
-          >
-          |
-          <a href="https://www.blackmores.com/en-my" target="_blank" rel="noopener"
-            >Blackmores Malaysia</a
-          >
+          These are general estimates, not medical advice. BMI does not measure body fat and may not
+          suit everyone, such as athletes, pregnant women or older adults. Speak to a doctor or
+          dietitian for personal advice. BMI categories follow the WHO classification used in
+          Malaysian guidelines.
         </p>
+      </section>
+      <section class="band" id="tip">
+        <div class="container">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-5">
+              <h2>Daily wellness tip</h2>
+              <p class="mb-0">
+                Need a small boost? Tap the button for a simple, everyday health tip you can try
+                today.
+              </p>
+            </div>
+            <div class="col-lg-7">
+              <div class="card-x">
+                <button class="btn btn-teal" id="tipBtn" type="button">Show me a daily tip</button>
+                <p class="tip-out mt-3 mb-0" id="tipOut" aria-live="polite">
+                  Tap the button to see a tip.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
     <!-- FOOTER -->
@@ -215,7 +285,6 @@
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../js/main.js"></script>
-    <script src="../js/articles.js"></script>
-    <script src="../js/health-hub.js"></script>
+    <script src="../js/health-calculator.js"></script>
   </body>
 </html>
