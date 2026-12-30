@@ -34,17 +34,17 @@
     .querySelectorAll("[data-theme]")
     .forEach((b) => (b.onclick = () => theme(b.dataset.theme)));
   let fs = parseInt(g("fs") || "100");
-  R.style.fontSize = fs + "%";
-  $("#fPlus").onclick = () => {
-    fs = Math.min(150, fs + 10);
+  const fVal = $("#fVal");
+  function setFs(v) {
+    fs = Math.min(150, Math.max(80, v));
     R.style.fontSize = fs + "%";
+    if (fVal) fVal.textContent = fs + "%";
     s("fs", fs);
-  };
-  $("#fMinus").onclick = () => {
-    fs = Math.max(80, fs - 10);
-    R.style.fontSize = fs + "%";
-    s("fs", fs);
-  };
+  }
+  setFs(fs);
+  $("#fPlus").onclick = () => setFs(fs + 10);
+  $("#fMinus").onclick = () => setFs(fs - 10);
+  $("#fReset").onclick = () => setFs(100);
   const u = encodeURIComponent(location.href),
     T = {
       fb: "https://www.facebook.com/sharer/sharer.php?u=" + u,
@@ -103,5 +103,73 @@
     };
     tick();
     setInterval(tick, 1000);
+  }
+
+  // ---- Background music (bottom left): off by default, remembers the choice during a visit ----
+  const mBtn = $("#musicBtn"),
+    mAud = $("#bgMusic"),
+    mTxt = $("#musicTxt");
+  if (mBtn && mAud) {
+    const ss = (k, v) => {
+        try {
+          sessionStorage.setItem(k, v);
+        } catch (e) {}
+      },
+      sg = (k) => {
+        try {
+          return sessionStorage.getItem(k);
+        } catch (e) {
+          return null;
+        }
+      };
+    const ui = (on) => {
+      mBtn.classList.toggle("on", on);
+      mBtn.setAttribute("aria-pressed", on);
+      mTxt.textContent = on ? "Music on" : "Music off";
+      mBtn.setAttribute(
+        "aria-label",
+        on ? "Music on. Press to turn off" : "Music off. Press to turn on music",
+      );
+    };
+    const play = (auto) =>
+      mAud
+        .play()
+        .then(() => {
+          ui(true);
+          ss("music", "1");
+        })
+        .catch(() => {
+          ui(false);
+          if (!auto) ss("music", "0");
+        });
+    mBtn.addEventListener("click", () => {
+      if (mAud.paused) play(false);
+      else {
+        mAud.pause();
+        ui(false);
+        ss("music", "0");
+      }
+    });
+    mAud.querySelector("source").addEventListener("error", () => {
+      ui(false);
+      mBtn.title = "Add audio/music.mp3 to play music";
+    });
+    if (sg("music") === "1") {
+      const t = parseFloat(sg("musicT") || "0");
+      mAud.addEventListener(
+        "loadedmetadata",
+        () => {
+          try {
+            mAud.currentTime = t;
+          } catch (e) {}
+        },
+        { once: true },
+      );
+      play(true);
+    }
+    setInterval(() => {
+      if (!mAud.paused) ss("musicT", mAud.currentTime);
+    }, 1000);
+    window.addEventListener("pagehide", () => ss("musicT", mAud.currentTime || 0));
   }
 })();
