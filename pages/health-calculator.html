@@ -87,14 +87,6 @@
         <a class="menu-ext" href="https://www.blackmores.com/en-my" target="_blank" rel="noopener"
           >Visit the official website</a
         >
-        <div class="menu-tools mt-4">
-          <span>Theme</span>
-          <button class="btn btn-sm btn-line" data-theme="light">Light</button
-          ><button class="btn btn-sm btn-line" data-theme="dark">Dark</button>
-          <span class="ms-3">Text</span
-          ><button class="btn btn-sm btn-line" id="fMinus" aria-label="Smaller text">A-</button
-          ><button class="btn btn-sm btn-line" id="fPlus" aria-label="Larger text">A+</button>
-        </div>
       </div>
     </div>
     <!-- ======== PAGE CONTENT ======== -->
@@ -253,6 +245,44 @@
         </div>
       </div>
     </footer>
+    <!-- FLOATING CONTROLS: music (bottom left), theme and zoom (bottom right) -->
+    <div class="dock dock-left">
+      <div class="dock-pill">
+        <button
+          type="button"
+          class="dock-btn music-btn"
+          id="musicBtn"
+          aria-pressed="false"
+          aria-label="Music off. Press to turn on music"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor" />
+            <path
+              d="M16 9.5a4 4 0 0 1 0 5M18.5 7a7.5 7.5 0 0 1 0 10"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            /></svg
+          ><span id="musicTxt">Music off</span>
+        </button>
+      </div>
+      <audio id="bgMusic" loop preload="none">
+        <source src="../audio/music.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+    <div class="dock dock-right">
+      <div class="dock-pill" role="group" aria-label="Theme and text size">
+        <button type="button" class="dock-btn" data-theme="light">Light</button
+        ><button type="button" class="dock-btn" data-theme="dark">Dark</button
+        ><span class="dock-sep" aria-hidden="true"></span>
+        <button type="button" class="dock-btn round" id="fMinus" aria-label="Smaller text">
+          A&minus;</button
+        ><span class="dock-val" id="fVal" aria-live="polite">100%</span
+        ><button type="button" class="dock-btn round" id="fPlus" aria-label="Larger text">A+</button
+        ><button type="button" class="dock-btn" id="fReset">RESET</button>
+      </div>
+    </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../js/main.js"></script>
     <script src="../js/health-calculator.js"></script>
